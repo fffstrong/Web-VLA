@@ -156,42 +156,14 @@
         </p>
       </div>
 
-      <div class="overview-grid">
-        <div class="card">
-          <h3>Abstract</h3>
-          <p class="abstract-text">
-            The generalization capability of generalist Vision-Language-Action (VLA) models remains bottlenecked by the scale and diversity of manipulation data: data sources closely aligned with robot embodiments and viewpoints—such as teleoperation, handheld collection interfaces, and dedicated egocentric recordings—facilitate domain alignment but remain constrained by collection cost and scene coverage, whereas open Internet videos offer abundant objects, environments, and skills yet consist predominantly of uncontrolled third-person footage, making reliable action supervision extraction as well as cross-viewpoint and cross-embodiment transfer substantially more challenging.
-          </p>
-          <p class="abstract-text">
-            To this end, we present <strong>Web-VLA</strong>, systematically investigating whether in-the-wild Internet videos rich in third-person viewpoints can provide effective and complementary supervision for VLA action pretraining. We develop an automated curation pipeline tailored for in-the-wild Internet videos that integrates coarse-to-fine manipulation clip extraction, bundle-adjusted 3D hand and camera estimation, two-level quality filtering, and hybrid distribution resampling to distill <strong>85,243 hours (41.87M episodes)</strong> of pretraining data with explicit 3D action supervision from <strong>1.5M hours</strong> of raw footage. Operating within a unified 212-D state and 192-D action space, Web-VLA adopts a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on 8,852 hours of open-source egocentric human, real-robot, and simulation trajectories with 10% Internet replay, and downstream adaptation via agent-guided recursive self-improvement (RSI). Web-VLA ranks <strong>#1 on RoboTwin 2.0 C2R (76.22% Random, 85.10% Clean, 80.66% Average)</strong> and outperforms &pi;<sub>0.5</sub> by <strong>+13.7</strong> and <strong>+17.8 percentage points</strong> in real-world OOD evaluations across dual-arm parallel grippers and 22-DoF dexterous hands.
-          </p>
-        </div>
-
-        <div class="finding-stack">
-          <div class="finding-card">
-            <div class="finding-tag">Finding 1 · Cross-Viewpoint &amp; Cross-Embodiment Transfer</div>
-            <h4>Wild 3D Hand Action Pretraining Alone Rivals Curated Robot + Ego Data</h4>
-            <p>
-              Without mid-training or kinematic retargeting, fine-tuning directly from Stage 1 Internet pretraining reaches <strong>54.24%</strong> C2R (+15.44 pts over training from scratch at 38.80%), slightly surpassing Stage 2 mid-training alone on 8,852 hours of open-source egocentric, robot, and simulation data (53.76%).
-            </p>
-          </div>
-
-          <div class="finding-card finding-emerald">
-            <div class="finding-tag">Finding 2 · Why Third-Person Footage Matters</div>
-            <h4>63.5% Third-Person Clips Contribute Over 70% of Internet Pretraining's Gain</h4>
-            <p>
-              Under matched training token budgets, discarding third-person Internet clips and training solely on the egocentric web subset drops controlled C2R accuracy from <strong>65.02% to 57.06% (-7.96 pts)</strong>—proving open-world object, scene, and skill diversity outweighs near-viewpoint proximity.
-            </p>
-          </div>
-
-          <div class="finding-card finding-indigo">
-            <div class="finding-tag">Finding 3 · Mitigating Forgetting &amp; Downstream Gap</div>
-            <h4>10% Mid-Training Web Replay (+6.94 pts) + Astra-Guided RSI (+10.36 pts)</h4>
-            <p>
-              Replaying 10% Stage 1 Internet episodes during heterogeneous mid-training preserves open-world interaction priors across embodiment shifts, while Astra-guided hierarchical RSI iteratively optimizes downstream multi-source fine-tuning mixtures from closed-loop task feedback.
-            </p>
-          </div>
-        </div>
+      <div class="card">
+        <h3>Abstract</h3>
+        <p class="abstract-text">
+          The generalization capability of generalist Vision-Language-Action (VLA) models remains bottlenecked by the scale and diversity of manipulation data: data sources closely aligned with robot embodiments and viewpoints—such as teleoperation, handheld collection interfaces, and dedicated egocentric recordings—facilitate domain alignment but remain constrained by collection cost and scene coverage, whereas open Internet videos offer abundant objects, environments, and skills yet consist predominantly of uncontrolled third-person footage, making reliable action supervision extraction as well as cross-viewpoint and cross-embodiment transfer substantially more challenging.
+        </p>
+        <p class="abstract-text">
+          To this end, we present <strong>Web-VLA</strong>, systematically investigating whether in-the-wild Internet videos rich in third-person viewpoints can provide effective and complementary supervision for VLA action pretraining. We develop an automated curation pipeline tailored for in-the-wild Internet videos that integrates coarse-to-fine manipulation clip extraction, bundle-adjusted 3D hand and camera estimation, two-level quality filtering, and hybrid distribution resampling to distill <strong>85,243 hours (41.87M episodes)</strong> of pretraining data with explicit 3D action supervision from <strong>1.5M hours</strong> of raw footage. Operating within a unified 212-D state and 192-D action space, Web-VLA adopts a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on 8,852 hours of open-source egocentric human, real-robot, and simulation trajectories with 10% Internet replay, and downstream adaptation via agent-guided recursive self-improvement (RSI). Web-VLA ranks <strong>#1 on RoboTwin 2.0 C2R (76.22% Random, 85.10% Clean, 80.66% Average)</strong> and outperforms &pi;<sub>0.5</sub> by <strong>+13.7</strong> and <strong>+17.8 percentage points</strong> in real-world OOD evaluations across dual-arm parallel grippers and 22-DoF dexterous hands.
+        </p>
       </div>
 
       <div class="figure-frame">
@@ -220,7 +192,8 @@
         <div class="explorer-top-row">
           <div class="explorer-search-wrap">
             <span class="explorer-search-icon">⌕</span>
-            <input type="search" id="explorer-search" class="explorer-search" placeholder="Search 100 clips (e.g., origami, dough, wood, grafting, soldering, clay)..." aria-label="Search 100 curated episodes" />
+            <input type="search" id="explorer-search" class="explorer-search" placeholder="Search actions, objects, or scenes (e.g., origami, dough, wood, fold, sewing, garden)..." aria-label="Search 100 curated episodes" />
+            <button type="button" id="explorer-search-clear" class="search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
           </div>
           <div class="explorer-subfilters" id="explorer-sub-pills">
             <button class="filter-pill active" data-sub="all" type="button">All Views &amp; Hands</button>
@@ -230,34 +203,30 @@
             <button class="filter-pill" data-sub="side" type="button">Side Exo View (11)</button>
           </div>
         </div>
+        <div class="quick-query-row" id="explorer-quick-queries">
+          <span class="quick-query-label">Quick search:</span>
+          <button type="button" class="quick-chip" data-q="fold">fold</button>
+          <button type="button" class="quick-chip" data-q="dough">dough</button>
+          <button type="button" class="quick-chip" data-q="wood">wood</button>
+          <button type="button" class="quick-chip" data-q="slice">slice &amp; cut</button>
+          <button type="button" class="quick-chip" data-q="origami">origami</button>
+          <button type="button" class="quick-chip" data-q="sewing">sewing</button>
+          <button type="button" class="quick-chip" data-q="garden">garden</button>
+          <button type="button" class="quick-chip" data-q="brush">brush</button>
+          <button type="button" class="quick-chip" data-q="clay">clay</button>
+        </div>
         <div class="filter-pills" id="explorer-cat-pills"></div>
       </div>
 
       <div class="explorer-status-bar">
-        <span id="explorer-count-label">Showing 16 of 100 episodes</span>
-        <span>All clips stream natively in-browser · Click any card for full metadata &amp; keyboard navigation (← / →)</span>
+        <span id="explorer-count-label">Showing 16 of 100 live episodes</span>
+        <span>All matching cards stream live motion simultaneously · Click any card for HD player &amp; keyboard navigation (← / →)</span>
       </div>
 
       <div class="episode-grid" id="episode-grid"></div>
 
       <div class="explorer-more-wrap">
         <button class="btn-hero btn-hero-glass" id="explorer-show-all-btn" type="button">Show All 100 Episodes ↓</button>
-      </div>
-
-      <!-- 3D MANO Hand Overlay Galleries from Paper -->
-      <div class="two-col-grid" style="margin-top:44px;">
-        <div class="figure-frame" style="margin-top:0;background:rgba(15,23,42,0.75);border-color:rgba(148,163,184,0.2);">
-          <img src="assets/figures/qualitative_gallery_1.jpg" alt="3D MANO hand pose reconstruction overlay gallery part 1" data-zoomable loading="lazy" />
-          <p class="figure-caption" style="color:#cbd5e1;">
-            <strong style="color:#ffffff;">3D Hand Mesh &amp; Trajectory Annotations (Part I).</strong> Camera-space 3D MANO reconstructions reprojected onto diverse indoor and outdoor manipulation episodes.
-          </p>
-        </div>
-        <div class="figure-frame" style="margin-top:0;background:rgba(15,23,42,0.75);border-color:rgba(148,163,184,0.2);">
-          <img src="assets/figures/qualitative_gallery_2.jpg" alt="3D MANO hand pose reconstruction overlay gallery part 2" data-zoomable loading="lazy" />
-          <p class="figure-caption" style="color:#cbd5e1;">
-            <strong style="color:#ffffff;">3D Hand Mesh &amp; Trajectory Annotations (Part II).</strong> Bundle-adjusted WiLoR + Depth Anything 3 recovers temporally coherent bimanual motion under severe third-person perspective shifts.
-          </p>
-        </div>
       </div>
     </div>
   </section>
@@ -323,76 +292,11 @@
         </p>
       </div>
 
-      <div class="two-col-grid">
-        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
-          <div>
-            <span class="stage-pill">3D Supervision Fidelity</span>
-            <h3>Bundle-Adjusted 3D Hand Pose Estimation on OakInk</h3>
-            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 18px;">
-              Off-the-shelf weak-perspective hand estimators suffer severe metric depth drift in third-person views. Combining ViTPose detection, WiLoR MANO regression, and perspective bundle adjustment (BA) cuts camera-space MPJPE by <strong>33.8% (Ego)</strong> and <strong>48.5% (Exo)</strong>:
-            </p>
-            <div class="data-table-wrap">
-              <table class="clean-table">
-                <thead>
-                  <tr>
-                    <th>Method (OakInk Split)</th>
-                    <th>MPJPE &darr;</th>
-                    <th>RR-MPJPE &darr;</th>
-                    <th>PA-MPJPE &darr;</th>
-                  </tr>
-                </thead>
-                <tbody>
-                  <tr>
-                    <td>HaMeR (Egocentric)</td>
-                    <td>149.85</td>
-                    <td>136.08</td>
-                    <td>34.86</td>
-                  </tr>
-                  <tr>
-                    <td>WiLoR (Egocentric)</td>
-                    <td>131.34</td>
-                    <td>110.01</td>
-                    <td>34.50</td>
-                  </tr>
-                  <tr class="row-highlight">
-                    <td>Web-VLA Pipeline (Egocentric)</td>
-                    <td>87.00 mm</td>
-                    <td>61.03 mm</td>
-                    <td>34.36 mm</td>
-                  </tr>
-                  <tr>
-                    <td>HaMeR (Third-Person Exo)</td>
-                    <td>208.81</td>
-                    <td>129.40</td>
-                    <td>35.31</td>
-                  </tr>
-                  <tr>
-                    <td>WiLoR (Third-Person Exo)</td>
-                    <td>213.25</td>
-                    <td>128.11</td>
-                    <td>34.36</td>
-                  </tr>
-                  <tr class="row-highlight">
-                    <td>Web-VLA Pipeline (Third-Person Exo)</td>
-                    <td>109.82 mm</td>
-                    <td>52.31 mm</td>
-                    <td>34.60 mm</td>
-                  </tr>
-                </tbody>
-              </table>
-            </div>
-          </div>
-          <p style="margin:14px 0 0;font-size:0.8rem;color:var(--text-muted);">
-            All errors reported in millimeters (mm; lower is better). Accurate camera-space wrist translation and root-relative articulation are critical for horizon-relative 3D trajectory prediction.
-          </p>
-        </div>
-
-        <div class="figure-frame" style="margin-top:0;">
-          <img src="assets/figures/stage2_data_recipe.jpg" alt="Stage 2 heterogeneous mid-training mixture with 10% Web replay" data-zoomable loading="lazy" />
-          <p class="figure-caption">
-            <strong>Figure 4 — Stage 2 Heterogeneous Mid-Training Mixture (8,852.3 Curated Hours + 10% Web Replay).</strong> Filtered from 20,061.8 raw open-source hours into 40% Real-Robot (3,205.1 h across 29 sources), 30% Egocentric Human (4,952.6 h), 20% InternData-A1 Simulation (694.6 h), and 10% Stage 1 Internet Replay.
-          </p>
-        </div>
+      <div class="figure-frame">
+        <img src="assets/figures/stage2_data_recipe.jpg" alt="Stage 2 heterogeneous mid-training mixture with 10% Web replay" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 4 — Stage 2 Heterogeneous Mid-Training Mixture (8,852.3 Curated Hours + 10% Web Replay).</strong> Filtered from 20,061.8 raw open-source hours into 40% Real-Robot (3,205.1 h across 29 sources), 30% Egocentric Human (4,952.6 h), 20% InternData-A1 Simulation (694.6 h), and 10% Stage 1 Internet Replay.
+        </p>
       </div>
     </div>
   </section>
@@ -749,13 +653,6 @@
         <img src="assets/figures/piper_rollouts.jpg" alt="Real-world execution rollouts on the PiPER bimanual platform across five OOD tasks" data-zoomable loading="lazy" />
         <p class="figure-caption">
           <strong>Figure 6 — Real-World OOD Execution Rollouts on Dual-Arm PiPER.</strong> Pairing in-domain (ID) training reference frames (left) against autonomous OOD rollouts (right) across <em>Fold Cloth</em> (unseen fleece jacket), <em>Stack Blocks</em> (unseen block colors), <em>Place Mug</em> (low light), <em>Collect Fruit</em> (unseen fruit instances), and <em>Insert Tube</em> (checkered tablecloth).
-        </p>
-      </div>
-
-      <div class="figure-frame">
-        <img src="assets/figures/hardware_setup.jpg" alt="Dual-Arm PiPER and Sharpa 22-DoF Dexterous Hand hardware evaluation workspaces" data-zoomable loading="lazy" />
-        <p class="figure-caption">
-          <strong>Figure 7 — Physical Bimanual Evaluation Platforms.</strong> Left: Dual-Arm AgileX PiPER workspace with overhead and dual-wrist RGB cameras and OOD test object suites. Right: Bimanual 22-DoF Sharpa Wave dexterous-hand humanoid torso workspace for precision multi-fingered manipulation (<em>Spray Water</em>, <em>Fold Cloth</em>, <em>Unscrew a Cap</em>).
         </p>
       </div>
     </div>
