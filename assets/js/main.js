@@ -265,18 +265,23 @@
     // Sort slightly jittered radial order so early tiles sit nicely near center/mid-ring
     gridSlots.sort((a, b) => a.dist - b.dist);
 
+    // Map episodes by id so Hero Arrival strictly uses our visual third-person-first order
+    // (window.WEBVLA_HERO_ORDER puts unmistakable third-person clips at ranks 0..75 and ego-like clips at ranks 76..99!)
+    const epById = {};
+    EPISODES.forEach(e => { epById[e.id] = e; });
+    const heroOrder = window.WEBVLA_HERO_ORDER || EPISODES.map(e => e.id);
+
     // Golden-angle directional distribution so early arrivals come from distinct outer sides
     const GOLDEN_ANGLE = 2.39996323;
     for (let k = 0; k < 100; k++) {
       const slot = gridSlots[k];
-      const epIdx = k % Math.max(EPISODES.length, 100);
-      const ep = EPISODES[epIdx] || {
-        id: k + 1,
-        code: String(k + 1).padStart(3, '0'),
-        atlas: Math.floor(k / 25),
-        atlasIdx: k % 25,
+      const targetId = heroOrder[k] || (k + 1);
+      const ep = epById[targetId] || EPISODES[k % Math.max(EPISODES.length, 1)] || {
+        id: targetId,
+        code: String(targetId).padStart(3, '0'),
+        atlas: Math.floor((targetId - 1) / 25),
+        atlasIdx: (targetId - 1) % 25,
         categoryShort: 'Manipulation',
-        viewpoint: 'Third-Person',
         instruction: 'In-the-wild human manipulation episode.'
       };
 
@@ -455,7 +460,7 @@
         tooltip.style.left = `${Math.max(12, tx)}px`;
         tooltip.style.top = `${Math.max(12, ty)}px`;
         tooltip.innerHTML = `
-          <div class="tt-cat">#${hit.ep.code} · ${hit.ep.categoryShort} · ${hit.ep.viewpoint}</div>
+          <div class="tt-cat">#${hit.ep.code} · ${hit.ep.categoryShort}</div>
           <div>${hit.ep.instruction}</div>
         `;
       } else {
@@ -518,8 +523,9 @@
       if (window.scrollY > viewH + 120) return;
 
       if (animStartMs === null) {
-        const ready0 = getAtlasDrawable(0) !== null;
-        if (!ready0 && now - bootWaitStart < 320) {
+        const soloAtlas = tiles.length > 0 ? tiles[0].atlas : 1;
+        const readySolo = getAtlasDrawable(soloAtlas) !== null;
+        if (!readySolo && now - bootWaitStart < 350) {
           return;
         }
         animStartMs = now;
@@ -696,7 +702,6 @@
   function initEpisodeExplorer() {
     initSharedAtlasPool();
     const catContainer = document.getElementById('explorer-cat-pills');
-    const handContainer = document.getElementById('explorer-sub-pills');
     const searchInput = document.getElementById('explorer-search');
     const searchClear = document.getElementById('explorer-search-clear');
     const quickRow = document.getElementById('explorer-quick-queries');
@@ -706,10 +711,12 @@
     if (!grid || !catContainer) return;
 
     let activeCat = 'all';
-    let activeSub = 'all';
     let searchQuery = '';
     let showAll = false;
     const INITIAL_LIMIT = 16;
+
+    // Default episode sequence ordered third-person-first (matching heroRank)
+    const ORDERED_EPISODES = [...EPISODES].sort((a, b) => (a.heroRank ?? a.id) - (b.heroRank ?? b.id));
 
     // Live Canvas Painter: draws 24fps live video onto every visible card from the 4 shared atlases!
     // Zero extra WebMediaPlayer decoders, zero buffering stalls, zero frozen static posters.
@@ -791,7 +798,7 @@
       return safe.replace(re, '<mark class="search-hl">$1</mark>');
     }
 
-    // Render 12 category pills
+    // Render 8 Action Category pills
     catContainer.innerHTML = CATEGORIES.map(c => `
       <button class="filter-pill ${c.id === 'all' ? 'active' : ''}" data-cat="${c.id}">
         <span>${c.short}</span>
@@ -803,11 +810,6 @@
       catContainer.querySelectorAll('.filter-pill').forEach(b => {
         b.classList.toggle('active', b.dataset.cat === activeCat);
       });
-      if (handContainer) {
-        handContainer.querySelectorAll('.filter-pill').forEach(b => {
-          b.classList.toggle('active', b.dataset.sub === activeSub);
-        });
-      }
       if (quickRow) {
         quickRow.querySelectorAll('.quick-chip').forEach(ch => {
           ch.classList.toggle('active', searchQuery === ch.dataset.q);
@@ -826,27 +828,14 @@
       renderEpisodes();
     });
 
-    if (handContainer) {
-      handContainer.addEventListener('click', (e) => {
-        const btn = e.target.closest('.filter-pill');
-        if (!btn) return;
-        activeSub = btn.dataset.sub;
-        syncFilterPillsUI();
-        renderEpisodes();
-      });
-    }
-
     function applySearchQuery(val) {
       searchQuery = val.trim().toLowerCase();
-      // If user typed a search query while locked inside a narrow category that yields 0 hits,
-      // automatically unlock to All Episodes so valid matches appear immediately!
-      if (searchQuery && (activeCat !== 'all' || activeSub !== 'all')) {
-        const scoped = computeMatches(activeCat, activeSub, searchQuery);
+      if (searchQuery && activeCat !== 'all') {
+        const scoped = computeMatches(activeCat, searchQuery);
         if (scoped.length === 0) {
-          const globalHits = computeMatches('all', 'all', searchQuery);
+          const globalHits = computeMatches('all', searchQuery);
           if (globalHits.length > 0) {
             activeCat = 'all';
-            activeSub = 'all';
           }
         }
       }
@@ -910,7 +899,7 @@
       const instr = ep.instruction.toLowerCase();
       const title = ep.title.toLowerCase();
       const cat = ep.categoryShort.toLowerCase();
-      const blob = ep.searchTerms || `${ep.code} ${instr} ${cat} ${ep.environment} ${ep.viewpoint} ${ep.hand}`.toLowerCase();
+      const blob = ep.searchTerms || `${ep.code} ${instr} ${cat}`.toLowerCase();
 
       let totalScore = 0;
       for (const tok of tokens) {
@@ -938,24 +927,20 @@
       return totalScore;
     }
 
-    function computeMatches(catFilter, subFilter, rawQuery) {
+    function computeMatches(catFilter, rawQuery) {
       const tokens = rawQuery
         ? rawQuery.split(/[\s,;&|/]+/).map(t => t.trim()).filter(Boolean)
         : [];
       const scored = [];
-      for (const ep of EPISODES) {
+      for (const ep of ORDERED_EPISODES) {
         if (catFilter !== 'all' && ep.category !== catFilter) continue;
-        if (subFilter === 'bimanual' && ep.hand !== 'Bimanual') continue;
-        if (subFilter === 'single' && ep.hand === 'Bimanual') continue;
-        if (subFilter === 'front' && ep.viewId !== 'exo-front') continue;
-        if (subFilter === 'side' && ep.viewId === 'exo-front') continue;
         const sc = scoreEpisode(ep, tokens);
         if (sc > 0) {
           scored.push({ ep, sc });
         }
       }
       if (tokens.length > 0) {
-        scored.sort((a, b) => b.sc - a.sc || a.ep.id - b.ep.id);
+        scored.sort((a, b) => b.sc - a.sc || (a.ep.heroRank ?? a.ep.id) - (b.ep.heroRank ?? b.ep.id));
       }
       return scored.map(x => x.ep);
     }
@@ -964,8 +949,8 @@
       canvasObserver.disconnect();
       visibleCanvases.clear();
 
-      currentFiltered = computeMatches(activeCat, activeSub, searchQuery);
-      // When searching or filtering a specific category, show all matching episodes immediately!
+      currentFiltered = computeMatches(activeCat, searchQuery);
+      // When searching or filtering a specific action category, show all matching episodes immediately!
       const effectiveShowAll = showAll || Boolean(searchQuery) || activeCat !== 'all';
       const visible = effectiveShowAll ? currentFiltered : currentFiltered.slice(0, INITIAL_LIMIT);
 
@@ -973,7 +958,7 @@
         if (searchQuery) {
           countLabel.textContent = `Found ${currentFiltered.length} live video episode${currentFiltered.length === 1 ? '' : 's'} matching "${searchQuery}"`;
         } else {
-          countLabel.textContent = `Showing ${visible.length} of ${currentFiltered.length} live episodes (across 12 manipulation domains)`;
+          countLabel.textContent = `Showing ${visible.length} of ${currentFiltered.length} live episodes (across 8 manipulation action categories)`;
         }
       }
 
@@ -992,7 +977,7 @@
         grid.innerHTML = `
           <div style="grid-column:1/-1;text-align:center;padding:38px 20px;background:rgba(15,23,42,0.6);border:1px dashed rgba(148,163,184,0.3);border-radius:16px;color:#cbd5e1;">
             <div style="font-size:1.02rem;font-weight:600;margin-bottom:8px;">No episodes matched "${escapeHtml(searchQuery)}"</div>
-            <div style="font-size:0.85rem;color:#94a3b8;">Try keywords like <code>fold</code>, <code>dough</code>, <code>wood</code>, <code>slice</code>, <code>origami</code>, <code>sewing</code>, <code>garden</code>, <code>clay</code>, or <code>brush</code>.</div>
+            <div style="font-size:0.85rem;color:#94a3b8;">Try action keywords like <code>press</code>, <code>insert</code>, <code>cut</code>, <code>spread</code>, <code>fold</code>, <code>pour</code>, <code>grind</code>, <code>peel</code>, or <code>weave</code>.</div>
           </div>
         `;
         return;
@@ -1003,8 +988,8 @@
           <div class="episode-thumb">
             <canvas class="episode-canvas" width="320" height="180" data-atlas="${ep.atlas}" data-aidx="${ep.atlasIdx}"></canvas>
             <div class="episode-badge-top">
-              <span class="ep-tag">#${ep.code} · ${ep.duration.toFixed(1)}s</span>
-              <span class="ep-tag ep-tag-accent">${ep.hand}</span>
+              <span class="ep-tag">#${ep.code}</span>
+              <span class="ep-tag ep-tag-accent">${ep.duration.toFixed(1)}s</span>
             </div>
           </div>
           <div class="episode-body">
@@ -1012,10 +997,6 @@
               <span>${ep.categoryShort}</span>
             </div>
             <p class="episode-desc">${highlightInstruction(ep.instruction, searchQuery)}</p>
-            <div class="episode-meta-foot">
-              <span>${ep.viewpoint}</span>
-              <span>${ep.environment}</span>
-            </div>
           </div>
         </article>
       `).join('');
@@ -1055,10 +1036,9 @@
       modalVid.play().catch(() => {});
       modalTitle.textContent = `Episode #${ep.code} · ${ep.categoryFull}`;
       modalInstr.textContent = ep.instruction;
+      modalMeta.style.gridTemplateColumns = 'repeat(3, 1fr)';
       modalMeta.innerHTML = `
-        <div class="modal-meta-cell"><span>Camera Viewpoint</span><strong>${ep.viewpoint}</strong></div>
-        <div class="modal-meta-cell"><span>Operating Hand</span><strong>${ep.hand}</strong></div>
-        <div class="modal-meta-cell"><span>Scene Environment</span><strong>${ep.environment}</strong></div>
+        <div class="modal-meta-cell"><span>Action Category</span><strong>${ep.categoryShort}</strong></div>
         <div class="modal-meta-cell"><span>Clip Duration</span><strong>${ep.duration.toFixed(2)} sec</strong></div>
         <div class="modal-meta-cell"><span>Source Frame</span><strong>${ep.resolution}</strong></div>
       `;
