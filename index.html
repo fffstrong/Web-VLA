@@ -1,0 +1,922 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos</title>
+  <meta name="description" content="Web-VLA distills 85,243 hours (41.87M episodes) of 3D-annotated manipulation data from 1.5M hours of in-the-wild Internet videos to pretrain generalist Vision-Language-Action policies across bimanual arms and multi-fingered dexterous hands." />
+  <meta property="og:title" content="Web-VLA: Pretraining Generalist VLA Models on In-the-Wild Internet Videos" />
+  <meta property="og:description" content="85,243 hours of 3D-annotated in-the-wild Internet manipulation data (63.5% third-person) powering #1 RoboTwin 2.0 C2R (76.22%) and real-world OOD generalization across bimanual grippers and 22-DoF dexterous hands." />
+  <meta property="og:image" content="assets/figures/teaser_overview.jpg" />
+  <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Cdefs%3E%3ClinearGradient id='g' x1='0' y1='0' x2='1' y2='1'%3E%3Cstop offset='0%25' stop-color='%2338bdf8'/%3E%3Cstop offset='100%25' stop-color='%232563eb'/%3E%3C/linearGradient%3E%3C/defs%3E%3Crect width='64' height='64' rx='16' fill='%23050811'/%3E%3Cpath d='M13 20l9 25 10-19 10 19 9-25' fill='none' stroke='url(%23g)' stroke-width='6.5' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E" />
+
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <link rel="preload" as="image" href="assets/atlas/atlas_0.jpg" />
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+  <!-- ====================================================================
+       Sticky Top Navigation
+       ==================================================================== -->
+  <header class="site-nav nav-intro-playing" id="site-nav">
+    <div class="nav-inner">
+      <a href="#hero-stage" class="nav-brand">
+        <span class="nav-brand-dot"></span>
+        <span>Web-VLA</span>
+      </a>
+      <nav class="nav-links" aria-label="Section navigation">
+        <a href="#overview">Overview</a>
+        <a href="#explorer">100-Video Explorer</a>
+        <a href="#pipeline">Data Pipeline</a>
+        <a href="#architecture">Architecture</a>
+        <a href="#results">RoboTwin 2.0</a>
+        <a href="#realworld">Real-World</a>
+        <a href="#ablations">Ablations</a>
+        <a href="#citation">BibTeX</a>
+      </nav>
+      <button class="nav-replay-btn" data-action="replay-intro" type="button">↻ Replay Teaser</button>
+    </div>
+  </header>
+
+  <!-- ====================================================================
+       HERO: 100-Video Dynamic Inward Convergence Cinema Stage
+       ==================================================================== -->
+  <section class="hero-stage" id="hero-stage">
+    <canvas id="hero-canvas" aria-label="Dynamic mosaic of 100 in-the-wild human manipulation videos"></canvas>
+    <div class="hero-atlas-pool" id="hero-atlas-pool" aria-hidden="true"></div>
+    <div class="hero-vignette"></div>
+
+    <!-- Wall-Mode Interactive Banner -->
+    <div class="hero-wall-banner">
+      <span><strong>Interactive 100-Video Live Wall:</strong> Hover any tile to read its action annotation, or click any tile to inspect in HD.</span>
+      <button class="hud-pill" id="exit-wall-btn" type="button" style="padding:4px 12px;font-size:0.76rem;">Return to Title</button>
+    </div>
+
+    <!-- Center Glass Title Reveal -->
+    <div class="hero-content">
+      <div class="hero-glass-card">
+        <div class="hero-eyebrow">
+          <span class="hero-eyebrow-pulse"></span>
+          <span>Generalist Vision–Language–Action Pretraining</span>
+        </div>
+
+        <h1 class="hero-wordmark">Web-VLA</h1>
+        <p class="hero-subtitle">
+          Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos
+        </p>
+
+        <div class="hero-authors">
+          <span class="author">Feng Jiang<sup>*1</sup></span>
+          <span class="author">YuAn Wang<sup>*‡2</sup></span>
+          <span class="author">Yuntian Wang<sup>*2</sup></span>
+          <span class="author">Yue Zhang<sup>2</sup></span>
+          <span class="author">Shangbin Xie<sup>1</sup></span>
+          <span class="author">Yu Sun<sup>†2</sup></span>
+          <span class="author">Yifan Xie<sup>2</sup></span>
+          <span class="author">Qian Li<sup>2</sup></span>
+          <span class="author">Ruijun Zhang<sup>2</sup></span>
+          <span class="author">Siyuan Ma<sup>2</sup></span>
+          <span class="author">Xueyu Song<sup>2</sup></span>
+          <span class="author">Yunpeng Mei<sup>2</sup></span>
+          <span class="author">Yuanqi Yao<sup>2</sup></span>
+          <span class="author">Jiabao Lu<sup>1</sup></span>
+          <span class="author">Zhenhao Shen<sup>1</sup></span>
+          <span class="author">Haocheng Wang<sup>3</sup></span>
+          <span class="author">Fan Xu<sup>3</sup></span>
+          <span class="author">Jiaqi Liang<sup>1</sup></span>
+          <span class="author">Ruihai Wu<sup>‡3</sup></span>
+        </div>
+
+        <div class="hero-affiliations">
+          <span><sup>1</sup>Peking University</span>
+          <span><sup>2</sup>ByteDance</span>
+          <span><sup>3</sup>University of California, Berkeley</span>
+        </div>
+        <div class="hero-notes">
+          <sup>*</sup>Equal contribution &nbsp;·&nbsp; <sup>†</sup>Project lead &nbsp;·&nbsp; <sup>‡</sup>Corresponding author (<code>wangyuan@bytedance.com</code>, <code>wuruihai@pku.edu.cn</code>)
+        </div>
+
+        <div class="hero-kpi-strip">
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">85,243<span> h</span></div>
+            <div class="hero-kpi-lbl">3D-Annotated Web Corpus<br/>(41.87M Episodes from 1.5M h)</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">63.5<span>%</span></div>
+            <div class="hero-kpi-lbl">Third-Person Wild Footage<br/>(&gt;70% of Pretraining Gain)</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">76.22<span>%</span></div>
+            <div class="hero-kpi-lbl">RoboTwin 2.0 C2R (#1)<br/>(85.10% Clean · 80.66% Avg)</div>
+          </div>
+          <div class="hero-kpi">
+            <div class="hero-kpi-val">+13.7<span> / </span>+17.8</div>
+            <div class="hero-kpi-lbl">Real-World OOD Gain (pts)<br/>vs. &pi;<sub>0.5</sub> (Gripper / DexHand)</div>
+          </div>
+        </div>
+
+        <div class="hero-actions">
+          <a href="#explorer" class="btn-hero btn-hero-primary">▶ Explore 100 Curated Videos</a>
+          <a href="#overview" class="btn-hero btn-hero-glass">📄 Paper Overview</a>
+          <a href="#pipeline" class="btn-hero btn-hero-glass">⚙ Data Pipeline</a>
+          <a href="#results" class="btn-hero btn-hero-glass">📊 Benchmarks</a>
+          <a href="#citation" class="btn-hero btn-hero-glass">❝ BibTeX</a>
+        </div>
+      </div>
+    </div>
+
+    <!-- Bottom Stage HUD -->
+    <div class="hero-intro-status" id="hero-intro-status">
+      <span class="hero-eyebrow-pulse"></span>
+      <span id="hero-status-text">Streaming In-the-Wild Manipulation Videos: 1 / 100</span>
+    </div>
+
+    <div class="hero-hud">
+      <button class="hud-pill" id="hud-wall-btn" type="button" style="display:none;">⊞ Full 100-Video Wall</button>
+      <button class="hud-pill" id="hud-skip-btn" type="button">Skip Intro →</button>
+    </div>
+  </section>
+
+  <div class="hero-tile-tooltip" id="hero-tile-tooltip"></div>
+
+  <!-- ====================================================================
+       SECTION 1: Executive Overview, Abstract & Two Core Research Findings
+       ==================================================================== -->
+  <section class="section" id="overview">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Executive Summary</span>
+        <h2 class="section-title">Unlocking In-the-Wild Third-Person Internet Videos for Explicit VLA Action Pretraining</h2>
+        <p class="section-lead">
+          Existing VLA data pipelines favor sources closely aligned with robot viewpoints—teleoperation, UMI grippers, and dedicated egocentric captures—leaving the largest, most diverse reservoir of human manipulation on the open web untapped. Web-VLA turns uncontrolled Internet footage into camera-centric 3D bimanual action supervision at massive scale.
+        </p>
+      </div>
+
+      <div class="overview-grid">
+        <div class="card">
+          <h3>Abstract</h3>
+          <p class="abstract-text">
+            The generalization capability of generalist Vision-Language-Action (VLA) models remains bottlenecked by the scale and diversity of manipulation data: data sources closely aligned with robot embodiments and viewpoints—such as teleoperation, handheld collection interfaces, and dedicated egocentric recordings—facilitate domain alignment but remain constrained by collection cost and scene coverage, whereas open Internet videos offer abundant objects, environments, and skills yet consist predominantly of uncontrolled third-person footage, making reliable action supervision extraction as well as cross-viewpoint and cross-embodiment transfer substantially more challenging.
+          </p>
+          <p class="abstract-text">
+            To this end, we present <strong>Web-VLA</strong>, systematically investigating whether in-the-wild Internet videos rich in third-person viewpoints can provide effective and complementary supervision for VLA action pretraining. We develop an automated curation pipeline tailored for in-the-wild Internet videos that integrates coarse-to-fine manipulation clip extraction, bundle-adjusted 3D hand and camera estimation, two-level quality filtering, and hybrid distribution resampling to distill <strong>85,243 hours (41.87M episodes)</strong> of pretraining data with explicit 3D action supervision from <strong>1.5M hours</strong> of raw footage. Operating within a unified 212-D state and 192-D action space, Web-VLA adopts a three-stage training paradigm: action pretraining on the 85K-hour Internet corpus, heterogeneous mid-training on 8,852 hours of open-source egocentric human, real-robot, and simulation trajectories with 10% Internet replay, and downstream adaptation via agent-guided recursive self-improvement (RSI). Web-VLA ranks <strong>#1 on RoboTwin 2.0 C2R (76.22% Random, 85.10% Clean, 80.66% Average)</strong> and outperforms &pi;<sub>0.5</sub> by <strong>+13.7</strong> and <strong>+17.8 percentage points</strong> in real-world OOD evaluations across dual-arm parallel grippers and 22-DoF dexterous hands.
+          </p>
+        </div>
+
+        <div class="finding-stack">
+          <div class="finding-card">
+            <div class="finding-tag">Finding 1 · Cross-Viewpoint &amp; Cross-Embodiment Transfer</div>
+            <h4>Wild 3D Hand Action Pretraining Alone Rivals Curated Robot + Ego Data</h4>
+            <p>
+              Without mid-training or kinematic retargeting, fine-tuning directly from Stage 1 Internet pretraining reaches <strong>54.24%</strong> C2R (+15.44 pts over training from scratch at 38.80%), slightly surpassing Stage 2 mid-training alone on 8,852 hours of open-source egocentric, robot, and simulation data (53.76%).
+            </p>
+          </div>
+
+          <div class="finding-card finding-emerald">
+            <div class="finding-tag">Finding 2 · Why Third-Person Footage Matters</div>
+            <h4>63.5% Third-Person Clips Contribute Over 70% of Internet Pretraining's Gain</h4>
+            <p>
+              Under matched training token budgets, discarding third-person Internet clips and training solely on the egocentric web subset drops controlled C2R accuracy from <strong>65.02% to 57.06% (-7.96 pts)</strong>—proving open-world object, scene, and skill diversity outweighs near-viewpoint proximity.
+            </p>
+          </div>
+
+          <div class="finding-card finding-indigo">
+            <div class="finding-tag">Finding 3 · Mitigating Forgetting &amp; Downstream Gap</div>
+            <h4>10% Mid-Training Web Replay (+6.94 pts) + Astra-Guided RSI (+10.36 pts)</h4>
+            <p>
+              Replaying 10% Stage 1 Internet episodes during heterogeneous mid-training preserves open-world interaction priors across embodiment shifts, while Astra-guided hierarchical RSI iteratively optimizes downstream multi-source fine-tuning mixtures from closed-loop task feedback.
+            </p>
+          </div>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/figures/teaser_overview.jpg" alt="Overview of Web-VLA data scale and benchmark results" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 1 — Overview of Web-VLA.</strong> Distilling 1.5M hours (10M videos) of raw Internet footage into 85,243 hours of 3D-annotated pretraining episodes spanning 3,151 action categories, 9,617 object categories, and 299,361 fine-grained action–object pairs enables state-of-the-art OOD generalization across RoboTwin 2.0 (C2R), dual-arm parallel grippers (PiPER), and bimanual 22-DoF dexterous hands (Sharpa). <em>Click any figure to inspect at full resolution.</em>
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 2: Interactive 100-Video Stage 1 Dataset Explorer
+       ==================================================================== -->
+  <section class="section section-dark" id="explorer">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Interactive Corpus Showcase</span>
+        <h2 class="section-title">Explore 100 Curated In-the-Wild Stage 1 Manipulation Episodes</h2>
+        <p class="section-lead">
+          Browse 100 uncropped manipulation episodes sampled directly from our cleaned Stage 1 pretraining corpus across 12 everyday craft, culinary, assembly, woodworking, sewing, and horticultural domains. Filter by skill category, handedness, or camera viewpoint, or click any clip to inspect its structured annotation in HD.
+        </p>
+      </div>
+
+      <div class="explorer-toolbar">
+        <div class="explorer-top-row">
+          <div class="explorer-search-wrap">
+            <span class="explorer-search-icon">⌕</span>
+            <input type="search" id="explorer-search" class="explorer-search" placeholder="Search 100 clips (e.g., origami, dough, wood, grafting, soldering, clay)..." aria-label="Search 100 curated episodes" />
+          </div>
+          <div class="explorer-subfilters" id="explorer-sub-pills">
+            <button class="filter-pill active" data-sub="all" type="button">All Views &amp; Hands</button>
+            <button class="filter-pill" data-sub="bimanual" type="button">Bimanual (82)</button>
+            <button class="filter-pill" data-sub="single" type="button">Single-Hand (18)</button>
+            <button class="filter-pill" data-sub="front" type="button">Front Exo View (89)</button>
+            <button class="filter-pill" data-sub="side" type="button">Side Exo View (11)</button>
+          </div>
+        </div>
+        <div class="filter-pills" id="explorer-cat-pills"></div>
+      </div>
+
+      <div class="explorer-status-bar">
+        <span id="explorer-count-label">Showing 16 of 100 episodes</span>
+        <span>All clips stream natively in-browser · Click any card for full metadata &amp; keyboard navigation (← / →)</span>
+      </div>
+
+      <div class="episode-grid" id="episode-grid"></div>
+
+      <div class="explorer-more-wrap">
+        <button class="btn-hero btn-hero-glass" id="explorer-show-all-btn" type="button">Show All 100 Episodes ↓</button>
+      </div>
+
+      <!-- 3D MANO Hand Overlay Galleries from Paper -->
+      <div class="two-col-grid" style="margin-top:44px;">
+        <div class="figure-frame" style="margin-top:0;background:rgba(15,23,42,0.75);border-color:rgba(148,163,184,0.2);">
+          <img src="assets/figures/qualitative_gallery_1.jpg" alt="3D MANO hand pose reconstruction overlay gallery part 1" data-zoomable loading="lazy" />
+          <p class="figure-caption" style="color:#cbd5e1;">
+            <strong style="color:#ffffff;">3D Hand Mesh &amp; Trajectory Annotations (Part I).</strong> Camera-space 3D MANO reconstructions reprojected onto diverse indoor and outdoor manipulation episodes.
+          </p>
+        </div>
+        <div class="figure-frame" style="margin-top:0;background:rgba(15,23,42,0.75);border-color:rgba(148,163,184,0.2);">
+          <img src="assets/figures/qualitative_gallery_2.jpg" alt="3D MANO hand pose reconstruction overlay gallery part 2" data-zoomable loading="lazy" />
+          <p class="figure-caption" style="color:#cbd5e1;">
+            <strong style="color:#ffffff;">3D Hand Mesh &amp; Trajectory Annotations (Part II).</strong> Bundle-adjusted WiLoR + Depth Anything 3 recovers temporally coherent bimanual motion under severe third-person perspective shifts.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 3: Three-Phase Coarse-to-Fine Curation Pipeline & Data Recipe
+       ==================================================================== -->
+  <section class="section section-alt" id="pipeline">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Automated Data Curation</span>
+        <h2 class="section-title">From 1.5 Million Raw Internet Hours to 85,243 Action-Annotated Hours</h2>
+        <p class="section-lead">
+          Raw instructional videos suffer from talking-head intros, jump cuts, rapid camera pans, motion blur, and extreme long-tail skew. Our three-phase coarse-to-fine pipeline cascades lightweight visual filters before VLM boundary refinement, bundle-adjusted 3D hand-and-camera reconstruction, and hybrid semantic-taxonomic resampling.
+        </p>
+      </div>
+
+      <div class="funnel-steps">
+        <div class="funnel-card">
+          <div class="funnel-step-num">Raw Web Pool</div>
+          <div class="funnel-hours">1.50M h</div>
+          <span class="funnel-ret">100% · ~10M Videos</span>
+          <h4>Instructional Query Crawl</h4>
+          <p>Broad how-to manipulation retrieval (<code>"how to [task]"</code>) across everyday household, workshop, craft, culinary, and outdoor domains.</p>
+        </div>
+
+        <div class="funnel-card">
+          <div class="funnel-step-num">Phase 1 · Coarse Extraction</div>
+          <div class="funnel-hours">572K h</div>
+          <span class="funnel-ret">38.14% Retention</span>
+          <h4>TransNet V2 + ActionFilter</h4>
+          <p>Shot-boundary segmentation followed by a lightweight 2-fps V-JEPA 2 attentive probe rejecting talking heads, slideshows, and non-manipulation shots early.</p>
+        </div>
+
+        <div class="funnel-card">
+          <div class="funnel-step-num">Phase 2 · Event &amp; 3D Recon</div>
+          <div class="funnel-hours">504K h</div>
+          <span class="funnel-ret">33.61% Retention</span>
+          <h4>Gemini 2.5 Pro + WiLoR &amp; DA3 BA</h4>
+          <p>ActionLoc + Gemini 2.5 Pro refine event boundaries &amp; structured labels; in parallel, ViTPose + WiLoR + BA reconstructs 3D MANO hands while Depth Anything 3 + BA estimates <strong>K</strong><sub>t</sub> and <sup>W</sup><strong>T</strong><sub>C<sub>t</sub></sub>.</p>
+        </div>
+
+        <div class="funnel-card">
+          <div class="funnel-step-num">Phase 3 · Filter &amp; Resample</div>
+          <div class="funnel-hours">85,243 h</div>
+          <span class="funnel-ret">5.68% Final · 41.87M Clips</span>
+          <h4>2-Level QC &amp; Hybrid Resampling</h4>
+          <p>Kinematic + multi-frame VLM consistency checks, followed by hybrid inverse-frequency resampling across 5,169 Qwen3-VL-Embedding-2B clusters (0.6) and 6,997 Action&times;Object pairs (0.4).</p>
+        </div>
+      </div>
+
+      <div class="figure-frame" style="margin-top:0;">
+        <img src="assets/figures/data_pipeline.png" alt="Web-VLA three-phase automated Internet video curation pipeline" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 2 — Three-Phase Coarse-to-Fine Curation Pipeline.</strong> Cascading coarse manipulation filtering (Phase 1), parallel VLM event refinement and bundle-adjusted 3D hand/camera reconstruction (Phase 2), and two-level quality verification with hybrid semantic-taxonomic distribution rebalancing (Phase 3).
+        </p>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/figures/stage1_dataset_overview.png" alt="Stage 1 Internet corpus action-object sunburst, word clouds, and top task durations" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 3 — Stage 1 Open-World Manipulation Corpus (85,243 Hours, 41.87M Episodes, 9.21B Frames).</strong> Spanning 36 scene categories (63.5% third-person, 36.5% first-person), 45 broad / 3,151 fine-grained actions, 166 broad / 9,617 fine-grained interacting objects, and 299,361 fine-grained action–object combinations.
+        </p>
+      </div>
+
+      <div class="two-col-grid">
+        <div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">
+          <div>
+            <span class="stage-pill">3D Supervision Fidelity</span>
+            <h3>Bundle-Adjusted 3D Hand Pose Estimation on OakInk</h3>
+            <p style="font-size:0.9rem;color:var(--text-secondary);margin:0 0 18px;">
+              Off-the-shelf weak-perspective hand estimators suffer severe metric depth drift in third-person views. Combining ViTPose detection, WiLoR MANO regression, and perspective bundle adjustment (BA) cuts camera-space MPJPE by <strong>33.8% (Ego)</strong> and <strong>48.5% (Exo)</strong>:
+            </p>
+            <div class="data-table-wrap">
+              <table class="clean-table">
+                <thead>
+                  <tr>
+                    <th>Method (OakInk Split)</th>
+                    <th>MPJPE &darr;</th>
+                    <th>RR-MPJPE &darr;</th>
+                    <th>PA-MPJPE &darr;</th>
+                  </tr>
+                </thead>
+                <tbody>
+                  <tr>
+                    <td>HaMeR (Egocentric)</td>
+                    <td>149.85</td>
+                    <td>136.08</td>
+                    <td>34.86</td>
+                  </tr>
+                  <tr>
+                    <td>WiLoR (Egocentric)</td>
+                    <td>131.34</td>
+                    <td>110.01</td>
+                    <td>34.50</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Web-VLA Pipeline (Egocentric)</td>
+                    <td>87.00 mm</td>
+                    <td>61.03 mm</td>
+                    <td>34.36 mm</td>
+                  </tr>
+                  <tr>
+                    <td>HaMeR (Third-Person Exo)</td>
+                    <td>208.81</td>
+                    <td>129.40</td>
+                    <td>35.31</td>
+                  </tr>
+                  <tr>
+                    <td>WiLoR (Third-Person Exo)</td>
+                    <td>213.25</td>
+                    <td>128.11</td>
+                    <td>34.36</td>
+                  </tr>
+                  <tr class="row-highlight">
+                    <td>Web-VLA Pipeline (Third-Person Exo)</td>
+                    <td>109.82 mm</td>
+                    <td>52.31 mm</td>
+                    <td>34.60 mm</td>
+                  </tr>
+                </tbody>
+              </table>
+            </div>
+          </div>
+          <p style="margin:14px 0 0;font-size:0.8rem;color:var(--text-muted);">
+            All errors reported in millimeters (mm; lower is better). Accurate camera-space wrist translation and root-relative articulation are critical for horizon-relative 3D trajectory prediction.
+          </p>
+        </div>
+
+        <div class="figure-frame" style="margin-top:0;">
+          <img src="assets/figures/stage2_data_recipe.jpg" alt="Stage 2 heterogeneous mid-training mixture with 10% Web replay" data-zoomable loading="lazy" />
+          <p class="figure-caption">
+            <strong>Figure 4 — Stage 2 Heterogeneous Mid-Training Mixture (8,852.3 Curated Hours + 10% Web Replay).</strong> Filtered from 20,061.8 raw open-source hours into 40% Real-Robot (3,205.1 h across 29 sources), 30% Egocentric Human (4,952.6 h), 20% InternData-A1 Simulation (694.6 h), and 10% Stage 1 Internet Replay.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 4: Unified Cross-Embodiment Policy Architecture & 3-Stage Training
+       ==================================================================== -->
+  <section class="section" id="architecture">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Model &amp; Training Paradigm</span>
+        <h2 class="section-title">One Shared Diffusion Action Expert Across Human Hands, Parallel Grippers &amp; Dexterous Hands</h2>
+        <p class="section-lead">
+          Built upon a PaliGemma-2 3B vision-language backbone and a single shared DiT-Base diffusion action expert without embodiment-specific prediction heads or kinematic retargeting, Web-VLA unifies heterogeneous morphologies through semantically partitioned state-action vectors, binary validity masks, and AdaLN interface conditioning.
+        </p>
+      </div>
+
+      <div class="figure-frame" style="margin-top:0;">
+        <img src="assets/figures/model_architecture.png" alt="Web-VLA unified cross-embodiment model architecture" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 5 — Web-VLA Architecture.</strong> Visual frames (SigLIP) and structured metadata prompts (<code>Robot</code>, <code>Task</code>, <code>FPS</code>, <code>Views</code>) are compressed into a learnable Cognition Feature <strong>f</strong><sub>c</sub>, which modulates a shared DiT-Base action expert jointly with discrete Action Interface ID <em>e</em> &isin; {0..6} via AdaLN to denoise masked 192-D action chunks.
+        </p>
+      </div>
+
+      <!-- Interactive 192-D Action Space Visualizer -->
+      <div class="arch-interactive">
+        <div style="display:flex;align-items:baseline;justify-content:space-between;flex-wrap:wrap;gap:12px;">
+          <div>
+            <span class="section-kicker" style="background:rgba(56,189,248,0.16);color:#7dd3fc;margin-bottom:6px;">Interactive Schema Inspector</span>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.3rem;">Unified 192-D Action Space &amp; Binary Validity Mask <strong>M</strong><sub>t</sub></h3>
+          </div>
+          <span style="font-size:0.82rem;color:#94a3b8;">Click an embodiment below to inspect active action slots</span>
+        </div>
+
+        <div class="embodiment-tabs" id="embodiment-tabs">
+          <button class="emb-tab active" data-emb="human" type="button">Stage 1/2 Human Video (102-D MANO)</button>
+          <button class="emb-tab" data-emb="gripper" type="button">Dual-Arm Parallel Gripper (Aloha / PiPER)</button>
+          <button class="emb-tab" data-emb="dexhand" type="button">Bimanual 22-DoF Dexterous Hand (Sharpa)</button>
+          <button class="emb-tab" data-emb="mobile" type="button">Whole-Body / Mobile Manipulator</button>
+        </div>
+
+        <div class="slot-bar">
+          <div class="slot-seg is-valid">
+            <div class="slot-range">Dims [0, 102)</div>
+            <div class="slot-name">Bimanual Human Hand</div>
+            <div class="slot-dim">102-D Camera-Centric MANO</div>
+            <span class="slot-mask-badge">Valid (M = 1)</span>
+          </div>
+          <div class="slot-seg">
+            <div class="slot-range">Dims [102, 116)</div>
+            <div class="slot-name">Dual-Arm Joints</div>
+            <div class="slot-dim">14-D Joint Angles</div>
+            <span class="slot-mask-badge">Masked (M = 0)</span>
+          </div>
+          <div class="slot-seg">
+            <div class="slot-range">Dims [116, 128)</div>
+            <div class="slot-name">End-Effector Pose</div>
+            <div class="slot-dim">12-D 6-DoF Dual EEF</div>
+            <span class="slot-mask-badge">Masked (M = 0)</span>
+          </div>
+          <div class="slot-seg">
+            <div class="slot-range">Dims [128, 130)</div>
+            <div class="slot-name">Parallel Grippers</div>
+            <div class="slot-dim">2-D Jaw Width</div>
+            <span class="slot-mask-badge">Masked (M = 0)</span>
+          </div>
+          <div class="slot-seg">
+            <div class="slot-range">Dims [130, 174)</div>
+            <div class="slot-name">Dexterous Hands</div>
+            <div class="slot-dim">44-D (22-DoF &times; 2)</div>
+            <span class="slot-mask-badge">Masked (M = 0)</span>
+          </div>
+          <div class="slot-seg">
+            <div class="slot-range">Dims [174, 192)</div>
+            <div class="slot-name">Torso &amp; Base</div>
+            <div class="slot-dim">18-D Body / Mobility</div>
+            <span class="slot-mask-badge">Masked (M = 0)</span>
+          </div>
+        </div>
+
+        <div class="emb-detail-box">
+          <span id="emb-summary-text">Stage 1 &amp; Stage 2 Human Videos: Activates the 102-D camera-centric bimanual MANO slot; all robot slots are masked (M = 0).</span>
+          <code id="emb-meta-pill" style="background:rgba(56,189,248,0.14);color:#7dd3fc;padding:4px 10px;border-radius:8px;font-size:0.78rem;">e = 0 (human_1cam) · 16-step chunk</code>
+        </div>
+      </div>
+
+      <div class="stage-cards-3">
+        <div class="stage-card">
+          <span class="stage-pill">Stage 1 · Action Pretraining</span>
+          <h4>85,243 h In-the-Wild Internet Corpus</h4>
+          <p>
+            Trains the VLM language backbone and shared DiT-Base expert (SigLIP frozen) on 41.87M wild manipulation clips by transforming world-frame 3D MANO trajectories into each chunk's anchor camera frame <em>C<sub>t</sub></em> via <sup>C<sub>t</sub></sup><strong>T</strong><sub>C<sub>t+k</sub></sub> = (<sup>W</sup><strong>T</strong><sub>C<sub>t</sub></sub>)<sup>&minus;1</sup> <sup>W</sup><strong>T</strong><sub>C<sub>t+k</sub></sub>.
+          </p>
+        </div>
+
+        <div class="stage-card">
+          <span class="stage-pill">Stage 2 · Heterogeneous Mid-Training</span>
+          <h4>8,852 h Multi-Domain + 10% Web Replay</h4>
+          <p>
+            Bridges cross-viewpoint and cross-embodiment gaps across 29 real-robot platforms (40%), egocentric human datasets (30%), and InternData-A1 simulation (20%), while replaying 10% Stage 1 Internet episodes to prevent catastrophic forgetting.
+          </p>
+        </div>
+
+        <div class="stage-card">
+          <span class="stage-pill">Stage 3 · Post-Training</span>
+          <h4>Astra-Guided Hierarchical RSI</h4>
+          <p>
+            Unfreezes the full 3.17B model (including SigLIP). For multi-task adaptation, an autonomous coding &amp; research agent retrieves a candidate pool (<code>#Tasks &times; 400</code> episodes) and runs 10-way parallel closed-loop mixture optimization across 6 hierarchical rounds.
+          </p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 5: Simulation Benchmark — RoboTwin 2.0 (50 Tasks, C2R)
+       ==================================================================== -->
+  <section class="section section-alt" id="results">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Simulation Benchmark</span>
+        <h2 class="section-title">RoboTwin 2.0 Clean-to-Random (C2R) Evaluation Across 50 Tasks</h2>
+        <p class="section-lead">
+          Trained exclusively on 50 Clean demonstrations per task (2,500 total trajectories) without exposure to randomized scenes, and evaluated across 10,000 independent rollouts (100 Clean + 100 Random OOD trials &times; 50 tasks) featuring unseen lighting, clutter, tabletop textures, and object poses.
+        </p>
+      </div>
+
+      <div class="bench-panel">
+        <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:14px;">
+          <div>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.22rem;">50-Task Mean Success Rate (%) — Official Leaderboard Comparison</h3>
+            <p style="margin:4px 0 0;font-size:0.85rem;color:var(--text-muted);">Web-VLA ranks #1 on OOD Random (C2R) and Overall Average while exhibiting the smallest Clean-to-Random drop (&minus;8.88 pts).</p>
+          </div>
+          <div class="chart-legend">
+            <span><i class="legend-swatch" style="background:#93c5fd;"></i>Clean (In-Domain)</span>
+            <span><i class="legend-swatch" style="background:#2563eb;"></i>Random (C2R OOD)</span>
+            <span><i class="legend-swatch" style="background:#1e3a8a;"></i>Overall Average</span>
+          </div>
+        </div>
+
+        <div class="robotwin-bars">
+          <!-- Web-VLA -->
+          <div class="rt-model-row is-ours">
+            <div class="rt-model-name">Web-VLA (Ours)</div>
+            <div class="rt-triple-bars">
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Clean</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-clean" style="width:85.10%"></div></div>
+                <span class="rt-bar-num">85.10%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Random</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-random" style="width:76.22%"></div></div>
+                <span class="rt-bar-num" style="color:var(--accent);">76.22%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Average</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-avg" style="width:80.66%"></div></div>
+                <span class="rt-bar-num">80.66%</span>
+              </div>
+            </div>
+            <div class="rt-drop-badge">
+              C2R Drop
+              <strong>&minus;8.88 pts</strong>
+            </div>
+          </div>
+
+          <!-- SLA -->
+          <div class="rt-model-row">
+            <div class="rt-model-name">SLA</div>
+            <div class="rt-triple-bars">
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Clean</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-clean" style="width:85.96%"></div></div>
+                <span class="rt-bar-num">85.96%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Random</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-random" style="width:72.34%"></div></div>
+                <span class="rt-bar-num">72.34%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Average</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-avg" style="width:79.15%"></div></div>
+                <span class="rt-bar-num">79.15%</span>
+              </div>
+            </div>
+            <div class="rt-drop-badge">
+              C2R Drop
+              <strong>&minus;13.62 pts</strong>
+            </div>
+          </div>
+
+          <!-- pi0.5 -->
+          <div class="rt-model-row">
+            <div class="rt-model-name">&pi;<sub>0.5</sub></div>
+            <div class="rt-triple-bars">
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Clean</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-clean" style="width:70.66%"></div></div>
+                <span class="rt-bar-num">70.66%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Random</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-random" style="width:46.00%"></div></div>
+                <span class="rt-bar-num">46.00%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Average</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-avg" style="width:58.33%"></div></div>
+                <span class="rt-bar-num">58.33%</span>
+              </div>
+            </div>
+            <div class="rt-drop-badge">
+              C2R Drop
+              <strong>&minus;24.66 pts</strong>
+            </div>
+          </div>
+
+          <!-- OLA-Geo -->
+          <div class="rt-model-row">
+            <div class="rt-model-name">OLA-Geo</div>
+            <div class="rt-triple-bars">
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Clean</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-clean" style="width:82.96%"></div></div>
+                <span class="rt-bar-num">82.96%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Random</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-random" style="width:33.64%"></div></div>
+                <span class="rt-bar-num">33.64%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Average</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-avg" style="width:58.30%"></div></div>
+                <span class="rt-bar-num">58.30%</span>
+              </div>
+            </div>
+            <div class="rt-drop-badge">
+              C2R Drop
+              <strong>&minus;49.32 pts</strong>
+            </div>
+          </div>
+
+          <!-- ABot-M0 -->
+          <div class="rt-model-row">
+            <div class="rt-model-name">ABot-M0</div>
+            <div class="rt-triple-bars">
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Clean</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-clean" style="width:57.40%"></div></div>
+                <span class="rt-bar-num">57.40%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Random</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-random" style="width:30.36%"></div></div>
+                <span class="rt-bar-num">30.36%</span>
+              </div>
+              <div class="rt-bar-line">
+                <span class="rt-bar-tag">Average</span>
+                <div class="rt-bar-track"><div class="rt-bar-fill fill-avg" style="width:43.88%"></div></div>
+                <span class="rt-bar-num">43.88%</span>
+              </div>
+            </div>
+            <div class="rt-drop-badge">
+              C2R Drop
+              <strong>&minus;27.04 pts</strong>
+            </div>
+          </div>
+        </div>
+
+        <!-- Expandable All 50 Tasks Table -->
+        <div class="tasks50-toggle-wrap">
+          <span style="font-size:0.84rem;color:var(--text-muted);">
+            <strong>8,066 / 10,000</strong> successful evaluation rollouts across 50 standardized bimanual tasks (4,255 / 5,000 Clean · 3,811 / 5,000 Random).
+          </span>
+          <button class="btn-secondary" id="toggle-50tasks-btn" type="button">
+            Inspect All 50 RoboTwin 2.0 Tasks (Clean / Random C2R / Avg) ↓
+          </button>
+        </div>
+
+        <div class="tasks50-drawer" id="tasks50-drawer">
+          <div class="tasks50-controls">
+            <input type="search" id="tasks50-search" class="tasks50-search" placeholder="Filter 50 tasks by name (e.g. stack, bottle, fold)..." />
+            <span style="font-size:0.8rem;color:var(--text-muted);">100 trials per split per task</span>
+          </div>
+          <div class="tasks50-scroll">
+            <table class="clean-table">
+              <thead>
+                <tr>
+                  <th># · Task Identifier</th>
+                  <th>Clean (%)</th>
+                  <th>Random C2R (%)</th>
+                  <th>Average (%)</th>
+                </tr>
+              </thead>
+              <tbody id="tasks50-tbody"></tbody>
+            </table>
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 6: Real-World Out-of-Distribution Generalization
+       ==================================================================== -->
+  <section class="section" id="realworld">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Physical Robot Deployment</span>
+        <h2 class="section-title">Real-World Out-of-Distribution Generalization Across Parallel Grippers &amp; 22-DoF Dexterous Hands</h2>
+        <p class="section-lead">
+          Evaluated across eight real-world tasks on two distinct bimanual embodiments—Dual-Arm PiPER (5 tasks, 50 ID demos/task) and Sharpa Wave 22-DoF Dexterous Hands (3 tasks, 100 ID demos/task)—under unseen object instances, new tabletop textures, and shifted ambient lighting (20 trials per perturbation per method).
+        </p>
+      </div>
+
+      <div class="ood-tabs" id="ood-tabs">
+        <button class="ood-tab active" data-axis="avg" type="button">Overall OOD Average</button>
+        <button class="ood-tab" data-axis="objects" type="button">Unseen Objects (+19.0 / +25.0 pts)</button>
+        <button class="ood-tab" data-axis="texture" type="button">Table Texture Shift (+11.0 / +18.3 pts)</button>
+        <button class="ood-tab" data-axis="lighting" type="button">Lighting Variation (+11.0 / +10.0 pts)</button>
+      </div>
+
+      <div class="real-platforms-grid">
+        <div class="platform-box">
+          <div class="platform-head">
+            <div>
+              <h3 style="margin:0;font-family:var(--font-display);font-size:1.18rem;">Dual-Arm Parallel Gripper (PiPER)</h3>
+              <span style="font-size:0.82rem;color:var(--text-muted);">5 Multi-Task Bimanual Skills · Single Multi-Task Policy</span>
+            </div>
+            <span class="platform-gain-pill" id="piper-gain-pill">Web-VLA 67.0% vs. &pi;<sub>0.5</sub> 53.3% (+13.7 pts)</span>
+          </div>
+          <div class="task-pair-list" id="piper-task-list"></div>
+        </div>
+
+        <div class="platform-box">
+          <div class="platform-head">
+            <div>
+              <h3 style="margin:0;font-family:var(--font-display);font-size:1.18rem;">Bimanual 22-DoF DexHand (Sharpa)</h3>
+              <span style="font-size:0.82rem;color:var(--text-muted);">3 High-DoF Multi-Fingered Skills · Single Multi-Task Policy</span>
+            </div>
+            <span class="platform-gain-pill" id="sharpa-gain-pill">Web-VLA 56.7% vs. &pi;<sub>0.5</sub> 38.9% (+17.8 pts)</span>
+          </div>
+          <div class="task-pair-list" id="sharpa-task-list"></div>
+          <p style="margin:18px 0 0;font-size:0.83rem;color:var(--text-muted);line-height:1.55;">
+            The amplified <strong>+17.8 pt</strong> average gain (and <strong>+25.0 pt</strong> gain on unseen objects) on 22-DoF multi-fingered hands demonstrates that camera-space 3D MANO finger articulation pretraining transfers rich object-affordance priors directly to dexterous robotic manipulation.
+          </p>
+        </div>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/figures/piper_rollouts.jpg" alt="Real-world execution rollouts on the PiPER bimanual platform across five OOD tasks" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 6 — Real-World OOD Execution Rollouts on Dual-Arm PiPER.</strong> Pairing in-domain (ID) training reference frames (left) against autonomous OOD rollouts (right) across <em>Fold Cloth</em> (unseen fleece jacket), <em>Stack Blocks</em> (unseen block colors), <em>Place Mug</em> (low light), <em>Collect Fruit</em> (unseen fruit instances), and <em>Insert Tube</em> (checkered tablecloth).
+        </p>
+      </div>
+
+      <div class="figure-frame">
+        <img src="assets/figures/hardware_setup.jpg" alt="Dual-Arm PiPER and Sharpa 22-DoF Dexterous Hand hardware evaluation workspaces" data-zoomable loading="lazy" />
+        <p class="figure-caption">
+          <strong>Figure 7 — Physical Bimanual Evaluation Platforms.</strong> Left: Dual-Arm AgileX PiPER workspace with overhead and dual-wrist RGB cameras and OOD test object suites. Right: Bimanual 22-DoF Sharpa Wave dexterous-hand humanoid torso workspace for precision multi-fingered manipulation (<em>Spray Water</em>, <em>Fold Cloth</em>, <em>Unscrew a Cap</em>).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 7: Controlled Ablation Studies
+       ==================================================================== -->
+  <section class="section section-alt" id="ablations">
+    <div class="container">
+      <div class="section-header">
+        <span class="section-kicker">Controlled Ablations</span>
+        <h2 class="section-title">Dissecting Multi-Stage Training, Third-Person Web Videos &amp; Mid-Training Replay</h2>
+        <p class="section-lead">
+          Controlled ablation experiments on RoboTwin 2.0 C2R under matched step and token budgets isolate the contribution of each training stage, the 63.5% third-person Internet subset, and 10% Stage 1 data replay during mid-training.
+        </p>
+      </div>
+
+      <div class="bench-panel">
+        <div class="ablation-rows">
+          <div class="abl-row">
+            <div class="abl-name">From Scratch</div>
+            <div class="abl-tags">
+              <span class="abl-chip">No Stage 1</span>
+              <span class="abl-chip">No Stage 2</span>
+              <span class="abl-chip">SFT</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:38.80%"></div></div>
+            <div class="abl-score">38.80%</div>
+          </div>
+
+          <div class="abl-row">
+            <div class="abl-name">Stage 2 Only</div>
+            <div class="abl-tags">
+              <span class="abl-chip">No Stage 1</span>
+              <span class="abl-chip on">8.9K h Ego+Bot+Sim</span>
+              <span class="abl-chip">SFT</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:53.76%"></div></div>
+            <div class="abl-score">53.76%</div>
+          </div>
+
+          <div class="abl-row">
+            <div class="abl-name">Stage 1 Only</div>
+            <div class="abl-tags">
+              <span class="abl-chip on">85K h Ego+Exo</span>
+              <span class="abl-chip">No Stage 2</span>
+              <span class="abl-chip">SFT</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:54.24%"></div></div>
+            <div class="abl-score">54.24%</div>
+          </div>
+
+          <div class="abl-row abl-warn-row">
+            <div class="abl-name">w/o Third-Person Videos</div>
+            <div class="abl-tags">
+              <span class="abl-chip warn">Ego Web Only</span>
+              <span class="abl-chip on">Stage 2 + 10% Replay</span>
+              <span class="abl-chip">SFT</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:57.06%"></div></div>
+            <div class="abl-score" style="color:#b45309;">57.06%</div>
+          </div>
+
+          <div class="abl-row abl-key">
+            <div class="abl-name">Stage 1 + Stage 2</div>
+            <div class="abl-tags">
+              <span class="abl-chip on">85K h Ego+Exo</span>
+              <span class="abl-chip on">Stage 2 + 10% Replay</span>
+              <span class="abl-chip">SFT</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:65.02%"></div></div>
+            <div class="abl-score" style="color:var(--accent);">65.02%</div>
+          </div>
+
+          <div class="abl-row abl-warn-row">
+            <div class="abl-name">w/o Stage 2 Replay</div>
+            <div class="abl-tags">
+              <span class="abl-chip on">85K h Ego+Exo</span>
+              <span class="abl-chip warn">Stage 2 (0% Replay)</span>
+              <span class="abl-chip on">RSI</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:68.44%"></div></div>
+            <div class="abl-score" style="color:#b45309;">68.44%</div>
+          </div>
+
+          <div class="abl-row abl-key" style="border-width:2px;">
+            <div class="abl-name" style="color:var(--accent);">Web-VLA (Full 3-Stage)</div>
+            <div class="abl-tags">
+              <span class="abl-chip on">85K h Ego+Exo</span>
+              <span class="abl-chip on">Stage 2 + 10% Replay</span>
+              <span class="abl-chip on">RSI</span>
+            </div>
+            <div class="abl-track"><div class="abl-fill" style="width:75.38%"></div></div>
+            <div class="abl-score" style="color:var(--accent);">75.38%</div>
+          </div>
+        </div>
+
+        <p style="margin:18px 0 0;font-size:0.83rem;color:var(--text-muted);line-height:1.6;">
+          <strong>Key Takeaways:</strong> (1) Retaining 63.5% third-person Internet videos boosts controlled SFT performance from <strong>57.06% &rarr; 65.02% (+7.96 pts)</strong>, accounting for <strong>70.7%</strong> of Internet pretraining's total gain (+11.26 pts over Stage 2 Only). (2) Maintaining 10% Stage 1 replay during Stage 2 contributes <strong>+6.94 pts</strong> (68.44% &rarr; 75.38% under matched ablation step budgets; extended full convergence reaches <strong>76.22%</strong> C2R in Figure 1 &amp; Official Leaderboard evaluation).
+        </p>
+      </div>
+    </div>
+  </section>
+
+  <!-- ====================================================================
+       SECTION 8: BibTeX Citation
+       ==================================================================== -->
+  <section class="section" id="citation">
+    <div class="container">
+      <div class="section-header" style="margin-bottom:24px;">
+        <span class="section-kicker">Citation</span>
+        <h2 class="section-title">BibTeX</h2>
+      </div>
+
+      <div class="bibtex-card">
+        <button class="copy-bib-btn" id="copy-bib-btn" type="button">Copy BibTeX</button>
+        <pre id="bibtex-code">@article{jiang2026webvla,
+  title   = {Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos},
+  author  = {Jiang, Feng and Wang, YuAn and Wang, Yuntian and Zhang, Yue and Xie, Shangbin and Sun, Yu and Xie, Yifan and Li, Qian and Zhang, Ruijun and Ma, Siyuan and Song, Xueyu and Mei, Yunpeng and Yao, Yuanqi and Lu, Jiabao and Shen, Zhenhao and Wang, Haocheng and Xu, Fan and Liang, Jiaqi and Wu, Ruihai},
+  year    = {2026}
+}</pre>
+      </div>
+    </div>
+  </section>
+
+  <footer class="site-footer">
+    <div class="container">
+      <strong>Web-VLA</strong> &nbsp;·&nbsp; Peking University, ByteDance &amp; University of California, Berkeley.<br/>
+      <span>Project page built for fast, interactive exploration of 100 Stage 1 in-the-wild manipulation episodes and cross-embodiment VLA benchmarks.</span>
+    </div>
+  </footer>
+
+  <!-- ====================================================================
+       Cinema Episode Inspector Modal & Figure Zoom Modal
+       ==================================================================== -->
+  <div class="modal-backdrop" id="episode-modal" role="dialog" aria-modal="true" aria-labelledby="modal-instruction">
+    <div class="modal-dialog">
+      <div class="modal-video-box">
+        <video id="modal-video" controls autoplay loop muted playsinline></video>
+      </div>
+      <div class="modal-info">
+        <div class="modal-top-bar">
+          <span class="stage-pill" id="modal-ep-badge" style="background:rgba(56,189,248,0.16);color:#7dd3fc;margin:0;">Episode #001</span>
+          <div style="display:flex;gap:8px;">
+            <button class="modal-close-btn" id="modal-prev-btn" type="button">← Prev</button>
+            <button class="modal-close-btn" id="modal-next-btn" type="button">Next →</button>
+            <button class="modal-close-btn" id="modal-close-btn" type="button">✕ Close</button>
+          </div>
+        </div>
+        <p class="modal-instruction" id="modal-instruction"></p>
+        <div class="modal-meta-grid" id="modal-meta-grid"></div>
+      </div>
+    </div>
+  </div>
+
+  <div class="modal-backdrop" id="img-lightbox" role="dialog" aria-modal="true" aria-label="Zoomed figure">
+    <img class="img-lightbox-img" id="img-lightbox-target" src="" alt="" />
+  </div>
+
+  <script src="assets/js/episodes_data.js"></script>
+  <script src="assets/js/main.js"></script>
+</body>
+</html>
