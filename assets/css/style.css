@@ -790,8 +790,8 @@ a {
 
 .explorer-search-wrap {
   position: relative;
-  flex: 1 1 280px;
-  max-width: 420px;
+  flex: 1 1 300px;
+  max-width: 480px;
 }
 
 .explorer-search {
@@ -800,15 +800,75 @@ a {
   border: 1px solid rgba(148, 163, 184, 0.28);
   color: #f8fafc;
   border-radius: 999px;
-  padding: 10px 16px 10px 38px;
+  padding: 10px 36px 10px 38px;
   font-family: var(--font-sans);
   font-size: 0.88rem;
   outline: none;
-  transition: border-color 0.18s ease;
+  transition: border-color 0.18s ease, box-shadow 0.18s ease;
 }
 
 .explorer-search:focus {
   border-color: #38bdf8;
+  box-shadow: 0 0 0 3px rgba(56, 189, 248, 0.18);
+}
+
+.search-clear-btn {
+  position: absolute;
+  right: 10px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 22px;
+  height: 22px;
+  border-radius: 50%;
+  border: none;
+  background: rgba(148, 163, 184, 0.22);
+  color: #e2e8f0;
+  font-size: 0.72rem;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+
+.search-clear-btn:hover {
+  background: rgba(56, 189, 248, 0.4);
+  color: #ffffff;
+}
+
+.quick-query-row {
+  display: flex;
+  align-items: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-bottom: 14px;
+  padding-bottom: 12px;
+  border-bottom: 1px solid rgba(148, 163, 184, 0.14);
+}
+
+.quick-query-label {
+  font-family: var(--font-mono);
+  font-size: 0.72rem;
+  color: #94a3b8;
+  margin-right: 4px;
+}
+
+.quick-chip {
+  background: rgba(15, 23, 42, 0.75);
+  border: 1px solid rgba(56, 189, 248, 0.24);
+  color: #bae6fd;
+  border-radius: 999px;
+  padding: 3px 11px;
+  font-family: var(--font-mono);
+  font-size: 0.73rem;
+  cursor: pointer;
+  transition: all 0.16s ease;
+}
+
+.quick-chip:hover,
+.quick-chip.active {
+  background: rgba(56, 189, 248, 0.24);
+  border-color: #38bdf8;
+  color: #ffffff;
 }
 
 .explorer-search-icon {
@@ -911,10 +971,19 @@ a {
 }
 
 .episode-thumb video,
-.episode-thumb img {
+.episode-thumb img,
+.episode-thumb canvas.episode-canvas {
   width: 100%;
   height: 100%;
   object-fit: cover;
+  display: block;
+}
+
+mark.search-hl {
+  background: rgba(56, 189, 248, 0.28);
+  color: #ffffff;
+  border-radius: 4px;
+  padding: 0 3px;
 }
 
 .episode-badge-top {
