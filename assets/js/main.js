@@ -909,7 +909,7 @@
       if (!tokens.length) return 1;
       const instr = ep.instruction.toLowerCase();
       const title = ep.title.toLowerCase();
-      const cat = `${ep.categoryShort} ${ep.categoryFull}`.toLowerCase();
+      const cat = ep.categoryShort.toLowerCase();
       const blob = ep.searchTerms || `${ep.code} ${instr} ${cat} ${ep.environment} ${ep.viewpoint} ${ep.hand}`.toLowerCase();
 
       let totalScore = 0;
