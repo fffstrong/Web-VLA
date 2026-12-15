@@ -14,6 +14,7 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@500;600;700&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
 
+  <link rel="preload" as="image" href="assets/atlas/atlas_1.jpg" />
   <link rel="preload" as="image" href="assets/atlas/atlas_0.jpg" />
   <link rel="stylesheet" href="assets/css/style.css" />
 </head>
@@ -184,43 +185,36 @@
         <span class="section-kicker">Interactive Corpus Showcase</span>
         <h2 class="section-title">Explore 100 Curated In-the-Wild Stage 1 Manipulation Episodes</h2>
         <p class="section-lead">
-          Browse 100 uncropped manipulation episodes sampled directly from our cleaned Stage 1 pretraining corpus across 12 everyday craft, culinary, assembly, woodworking, sewing, and horticultural domains. Filter by skill category, handedness, or camera viewpoint, or click any clip to inspect its structured annotation in HD.
+          Browse 100 uncropped manipulation episodes sampled directly from our cleaned Stage 1 pretraining corpus, organized by core physical manipulation action categories. Filter by action type or search any manipulation skill to inspect clips in HD.
         </p>
       </div>
 
       <div class="explorer-toolbar">
-        <div class="explorer-top-row">
-          <div class="explorer-search-wrap">
+        <div class="explorer-top-row" style="margin-bottom:12px;">
+          <div class="explorer-search-wrap" style="max-width:100%;flex:1 1 100%;">
             <span class="explorer-search-icon">⌕</span>
-            <input type="search" id="explorer-search" class="explorer-search" placeholder="Search actions, objects, or scenes (e.g., origami, dough, wood, fold, sewing, garden)..." aria-label="Search 100 curated episodes" />
+            <input type="search" id="explorer-search" class="explorer-search" placeholder="Search manipulation actions or objects (e.g., fold, cut, press, spread, insert, pour, grind, dough, wood)..." aria-label="Search 100 curated episodes" />
             <button type="button" id="explorer-search-clear" class="search-clear-btn" aria-label="Clear search" style="display:none;">✕</button>
-          </div>
-          <div class="explorer-subfilters" id="explorer-sub-pills">
-            <button class="filter-pill active" data-sub="all" type="button">All Views &amp; Hands</button>
-            <button class="filter-pill" data-sub="bimanual" type="button">Bimanual (82)</button>
-            <button class="filter-pill" data-sub="single" type="button">Single-Hand (18)</button>
-            <button class="filter-pill" data-sub="front" type="button">Front Exo View (89)</button>
-            <button class="filter-pill" data-sub="side" type="button">Side Exo View (11)</button>
           </div>
         </div>
         <div class="quick-query-row" id="explorer-quick-queries">
-          <span class="quick-query-label">Quick search:</span>
+          <span class="quick-query-label">Quick actions:</span>
+          <button type="button" class="quick-chip" data-q="press">press</button>
+          <button type="button" class="quick-chip" data-q="insert">insert</button>
+          <button type="button" class="quick-chip" data-q="cut">cut &amp; slice</button>
+          <button type="button" class="quick-chip" data-q="spread">spread &amp; brush</button>
           <button type="button" class="quick-chip" data-q="fold">fold</button>
-          <button type="button" class="quick-chip" data-q="dough">dough</button>
-          <button type="button" class="quick-chip" data-q="wood">wood</button>
-          <button type="button" class="quick-chip" data-q="cut">cut</button>
-          <button type="button" class="quick-chip" data-q="origami">origami</button>
-          <button type="button" class="quick-chip" data-q="sewing">sewing</button>
-          <button type="button" class="quick-chip" data-q="garden">garden</button>
-          <button type="button" class="quick-chip" data-q="brush">brush</button>
-          <button type="button" class="quick-chip" data-q="clay">clay</button>
+          <button type="button" class="quick-chip" data-q="pour">pour</button>
+          <button type="button" class="quick-chip" data-q="grind">grind</button>
+          <button type="button" class="quick-chip" data-q="peel">peel</button>
+          <button type="button" class="quick-chip" data-q="weave">weave</button>
         </div>
         <div class="filter-pills" id="explorer-cat-pills"></div>
       </div>
 
       <div class="explorer-status-bar">
         <span id="explorer-count-label">Showing 16 of 100 live episodes</span>
-        <span>All matching cards stream live motion simultaneously · Click any card for HD player &amp; keyboard navigation (← / →)</span>
+        <span>Classified by physical manipulation action · Click any card for HD player &amp; keyboard navigation (← / →)</span>
       </div>
 
       <div class="episode-grid" id="episode-grid"></div>
