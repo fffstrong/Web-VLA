@@ -98,7 +98,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 4.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "001 cut the fishing line of the beadwork with scissors cut the fishing line of the beadwork with scissors. braiding & beading knitting, braiding & beading third-person (front) bimanual indoor tabletop braid weave weaving knit knitting crochet rope cord knot bead beading thread yarn 剪断串珠多余鱼线 用剪刀剪断串珠的鱼线 01_编织绳结与串珠 手工 室内桌面 双手"
   },
   {
     "id": 2,
@@ -117,7 +118,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 6.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "002 weave the beige braided rope through the purple... weave the beige braided rope through the purple braided rope. braiding & beading knitting, braiding & beading third-person (front) bimanual indoor tabletop braid weave weaving knit knitting crochet rope cord knot bead beading thread yarn 编织双色伞绳结 将米色编织绳穿过紫色编织绳进行编织 01_编织绳结与串珠 手工编织教程 室内桌面 双手"
   },
   {
     "id": 3,
@@ -136,7 +138,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 3.63,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "003 thread the hemp rope through the hole of... thread the hemp rope through the hole of the light green board. braiding & beading knitting, braiding & beading third-person (front) bimanual indoor braid weave weaving knit knitting crochet rope cord knot bead beading thread yarn 将麻绳穿入木板孔洞 将麻绳穿入浅绿色板的孔洞 01_编织绳结与串珠 手工 室内 双手"
   },
   {
     "id": 4,
@@ -155,7 +158,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 4.77,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "004 use a crochet hook to pull the yellow... use a crochet hook to pull the yellow yarn on the circular knitting loom into shape. braiding & beading knitting, braiding & beading third-person (front) bimanual indoor braid weave weaving knit knitting crochet rope cord knot bead beading thread yarn 用钩针挑编环形毛线 用钩针将环形编织器上的黄色毛线钩出成型 01_编织绳结与串珠 手工编织 室内 双手"
   },
   {
     "id": 5,
@@ -174,7 +178,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Studio",
     "duration": 5.77,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "005 press the long strip of gray paper to... press the long strip of gray paper to stick it on the white paper. origami & paper origami & paper craft third-person (front) bimanual studio origami paper cardboard fold folding crease cut cutting scissors paste glue craft 粘贴按压灰色纸条 按压灰色长条状纸张使其粘贴在白色纸张上 02_折纸剪纸与纸艺 手工 工作室 双手"
   },
   {
     "id": 6,
@@ -193,7 +198,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Tabletop",
     "duration": 4.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "006 press the crease of the folded yellow cardboard press the crease of the folded yellow cardboard. origami & paper origami & paper craft third-person (front) bimanual tabletop origami paper cardboard fold folding crease cut cutting scissors paste glue craft 按压对折黄卡纸折痕 按压对折后的黄色卡纸折痕 02_折纸剪纸与纸艺 手工折纸 桌面 双手"
   },
   {
     "id": 7,
@@ -212,7 +218,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 6.73,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "007 fold the paper and press to flatten the creases fold the paper and press to flatten the creases. origami & paper origami & paper craft third-person (front) bimanual indoor origami paper cardboard fold folding crease cut cutting scissors paste glue craft 折叠白纸并按压折痕 折叠纸张并按压压平折痕 02_折纸剪纸与纸艺 折纸 室内 双手"
   },
   {
     "id": 8,
@@ -231,7 +238,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Studio",
     "duration": 3.0,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "008 stick the cut paper onto the wooden board... stick the cut paper onto the wooden board and press it flat. origami & paper origami & paper craft third-person (front) bimanual indoor studio origami paper cardboard fold folding crease cut cutting scissors paste glue craft 将纸张贴合木板压平 把裁剪好的纸张贴到木板上并按压平整 02_折纸剪纸与纸艺 手工 室内工作室 双手"
   },
   {
     "id": 9,
@@ -250,7 +258,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 6.33,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "009 fold the two base angles of the triangle... fold the two base angles of the triangle towards the top angle. origami & paper origami & paper craft third-person (front) bimanual indoor tabletop origami paper cardboard fold folding crease cut cutting scissors paste glue craft 折叠三角形纸片底角 将三角形的两个底角向顶角折叠 02_折纸剪纸与纸艺 手工折纸 室内桌面 双手"
   },
   {
     "id": 10,
@@ -269,7 +278,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 2.93,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "010 paste pearls onto the circular glued area of... paste pearls onto the circular glued area of the red cardboard. origami & paper origami & paper craft third-person (front) bimanual indoor tabletop origami paper cardboard fold folding crease cut cutting scissors paste glue craft 在卡纸涂胶处贴珍珠 将珍珠粘贴到红色卡纸的圆形涂胶区域 02_折纸剪纸与纸艺 手工 室内桌面 双手"
   },
   {
     "id": 11,
@@ -288,7 +298,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 3.03,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "011 unfold the folded fabric unfold the folded fabric. sewing & garments sewing, fabric & garment folding third-person (front) bimanual indoor sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 展开折叠的青色布料 展开折叠的布料 03_布艺缝纫与衣物折叠 布料展示 室内 双手"
   },
   {
     "id": 12,
@@ -307,7 +318,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Craft Tabletop",
     "duration": 3.9,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "012 fold the orange fabric fold the orange fabric. sewing & garments sewing, fabric & garment folding third-person (front) bimanual craft tabletop sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 对折压平橙色布料 折叠橙色布料 03_布艺缝纫与衣物折叠 布艺手工 室内手工桌面 双手"
   },
   {
     "id": 13,
@@ -326,7 +338,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Indoor Tabletop",
     "duration": 6.57,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "013 pick up the cut fabric and adjust its... pick up the cut fabric and adjust its placement position. sewing & garments sewing, fabric & garment folding third-person (front) left hand indoor tabletop sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 拿起布片调整位置 拿起剪下的布料，调整其摆放位置 03_布艺缝纫与衣物折叠 手工剪裁 室内桌面 左手"
   },
   {
     "id": 14,
@@ -345,7 +358,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Studio",
     "duration": 9.8,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "014 turn the pressure bar of the press and... turn the pressure bar of the press and press the press downwards. sewing & garments sewing, fabric & garment folding third-person (front) bimanual studio sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 转动压力机压杆下压 转动压力机的压杆，向下按压压力机 03_布艺缝纫与衣物折叠 皮革压印手工 工作室 双手"
   },
   {
     "id": 15,
@@ -364,7 +378,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Studio",
     "duration": 7.57,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "015 adjust the position of the red fabric and... adjust the position of the red fabric and press it flat. sewing & garments sewing, fabric & garment folding third-person (front) bimanual indoor studio sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 展开并抚平红色布料 调整红色布料位置并按压平整 03_布艺缝纫与衣物折叠 手工缝纫 室内工作室 双手"
   },
   {
     "id": 16,
@@ -383,7 +398,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Craft Studio",
     "duration": 6.33,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "016 wipe the flipped leather belt with a brush wipe the flipped leather belt with a brush. sewing & garments sewing, fabric & garment folding third-person (front) bimanual craft studio sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 擦拭打磨皮带表面 用毛刷擦拭翻转后的皮带 03_布艺缝纫与衣物折叠 皮革手工 室内手工工作室 双手"
   },
   {
     "id": 17,
@@ -402,7 +418,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Studio",
     "duration": 3.5,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "017 apply paste on the leather surface apply paste on the leather surface. sewing & garments sewing, fabric & garment folding third-person (left) right hand studio sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 用膏体涂抹皮革表面 用膏体涂抹皮革表面 03_布艺缝纫与衣物折叠 皮艺制作 工作室 右手"
   },
   {
     "id": 18,
@@ -421,7 +438,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Craft Studio",
     "duration": 9.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "018 adjust the folded blue fabric and smooth the surface adjust the folded blue fabric and smooth the surface. sewing & garments sewing, fabric & garment folding third-person (front) bimanual craft studio sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 调整蓝色布条并抚平 调整折叠后的蓝色布料并抚平表面 03_布艺缝纫与衣物折叠 手工布艺教程 室内手工工作室 双手"
   },
   {
     "id": 19,
@@ -440,7 +458,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 4.47,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "019 fold the upper part of the shirt fold the upper part of the shirt. sewing & garments sewing, fabric & garment folding third-person (front) bimanual indoor sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 折叠衬衫上部衣身 折叠衬衫上部衣身 03_布艺缝纫与衣物折叠 叠衣服教程 室内 双手"
   },
   {
     "id": 20,
@@ -459,7 +478,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 6.77,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "020 pinch and fix the white tulle to the... pinch and fix the white tulle to the clothing of the mannequin. sewing & garments sewing, fabric & garment folding third-person (front) bimanual indoor sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 捏合网纱固定至人台 捏合白色网纱固定到人台衣物上 03_布艺缝纫与衣物折叠 手工制作服装 室内 双手"
   },
   {
     "id": 21,
@@ -478,7 +498,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 5.37,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "021 fold the green cloth fold the green cloth. sewing & garments sewing, fabric & garment folding third-person (front) bimanual indoor sew sewing fabric cloth clothes garment towel shirt fold folding stitch needle iron textile 展开并抚平绿色布料 折叠绿色布料 03_布艺缝纫与衣物折叠 手工 室内 双手"
   },
   {
     "id": 22,
@@ -497,7 +518,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Pottery Studio",
     "duration": 5.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "022 press and adjust the clay on the pottery... press and adjust the clay on the pottery wheel to fit the base. pottery & molding pottery & clay molding third-person (front) bimanual pottery studio pottery clay ceramic mold molding sculpt wheel knead 按压固定拉坯机陶坯 按压调整拉坯机上的陶土使其贴合基座 04_陶艺泥塑与模具成型 陶艺制作 陶艺工作室 双手"
   },
   {
     "id": 23,
@@ -516,7 +538,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Pottery Studio",
     "duration": 4.97,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "023 apply clay to the surface of the ceramic disc apply clay to the surface of the ceramic disc. pottery & molding pottery & clay molding third-person (front) bimanual pottery studio pottery clay ceramic mold molding sculpt wheel knead 涂抹陶泥并安装陶盘 在陶制圆盘表面涂抹陶泥 04_陶艺泥塑与模具成型 陶艺制作 陶艺工作室 双手"
   },
   {
     "id": 24,
@@ -535,7 +558,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Woodworking Studio",
     "duration": 3.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "024 insert the wooden strip into the slot in... insert the wooden strip into the slot in the center of the wooden stake. woodworking woodworking, carving & joinery third-person (front) left hand woodworking studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 将木条插入木桩槽缝 将木条插入木桩中心的槽缝中 05_木工雕刻与打磨拼装 手工木工制作 木工工作室 左手"
   },
   {
     "id": 25,
@@ -554,7 +578,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Woodworking Studio",
     "duration": 9.33,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "025 splice and press the wood strips splice and press the wood strips to make them bond. woodworking woodworking, carving & joinery third-person (front) bimanual woodworking studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 拼接按压细木条粘合 拼接按压木条使其粘合 05_木工雕刻与打磨拼装 木工制作 木工工作室 双手"
   },
   {
     "id": 26,
@@ -573,7 +598,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Woodworking Studio",
     "duration": 6.07,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "026 take out the cut wood and adjust the... take out the cut wood and adjust the position of the remaining wood strip on the cutting machine. woodworking woodworking, carving & joinery third-person (front) bimanual woodworking studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 取出切割木块并推木条 取出切割后的木料，调整剩余木条在切割机上的位置 05_木工雕刻与打磨拼装 木材切割 木工工作室 双手"
   },
   {
     "id": 27,
@@ -592,7 +618,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Studio",
     "duration": 3.57,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "027 align, splice and press the glued wooden strips align, splice and press the glued wooden strips. woodworking woodworking, carving & joinery third-person (front) bimanual studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 对齐拼接并按压木条 对齐拼接涂胶的木条并按压 05_木工雕刻与打磨拼装 木工手工 工作室 双手"
   },
   {
     "id": 28,
@@ -611,7 +638,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Woodworking Shop",
     "duration": 3.57,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "028 flip the wooden board and place it on... flip the wooden board and place it on the planer. woodworking woodworking, carving & joinery third-person (left) bimanual woodworking shop wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 翻转木板并放到平刨床 翻转木板，将木板放置到平刨床上 05_木工雕刻与打磨拼装 木材加工 木工车间 双手"
   },
   {
     "id": 29,
@@ -630,7 +658,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 3.4,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "029 put the small wooden block into the plastic... put the small wooden block into the plastic container and press to bond. woodworking woodworking, carving & joinery third-person (front) bimanual indoor tabletop wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 放入小木块按压粘合 将小木块放入塑料容器内按压粘合 05_木工雕刻与打磨拼装 手工 室内桌面 双手"
   },
   {
     "id": 30,
@@ -649,7 +678,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Deck",
     "duration": 7.5,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "030 stick the tape on both sides of the... stick the tape on both sides of the gap between the wooden planks. woodworking woodworking, carving & joinery third-person (front) bimanual outdoor deck wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 沿木板缝隙粘贴胶带 将胶带粘贴到木板缝隙的两侧 05_木工雕刻与打磨拼装 手工/维修操作 室外木质平台 双手"
   },
   {
     "id": 31,
@@ -668,7 +698,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Studio",
     "duration": 9.67,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "031 pry the cut parts on the wooden board... pry the cut parts on the wooden board with a scraper and take out the parts. woodworking woodworking, carving & joinery third-person (front) bimanual studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 用刮刀撬出切割木件 用刮刀撬动木板上切割出的部件，将部件取出 05_木工雕刻与打磨拼装 木工手工 工作室 双手"
   },
   {
     "id": 32,
@@ -687,7 +718,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Woodworking Studio",
     "duration": 6.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "032 tighten the nut on the bolt of the wood tighten the nut on the bolt of the wood. woodworking woodworking, carving & joinery third-person (left) left hand woodworking studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 拧紧木材螺栓上的螺母 拧紧木材螺栓上的螺母 05_木工雕刻与打磨拼装 木工组装 木工工作室 左手"
   },
   {
     "id": 33,
@@ -706,7 +738,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Indoor",
     "duration": 4.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "033 apply dark coating on the surface of the... apply dark coating on the surface of the wooden board with a scraper. woodworking woodworking, carving & joinery third-person (left) right hand indoor wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 用刮板在木板涂抹涂层 用刮板在木板表面涂抹深色涂层 05_木工雕刻与打磨拼装 手工 室内 右手"
   },
   {
     "id": 34,
@@ -725,7 +758,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Woodworking Shop",
     "duration": 4.1,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "034 move the sander to the left end surface... move the sander to the left end surface of the wooden workpiece for sanding, and press the workpiece with the left hand to fix it. woodworking woodworking, carving & joinery third-person (front) bimanual woodworking shop wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 按稳木件并移动打磨 移动打磨机至木质工件左端表面进行打磨，左手按压固定工件 05_木工雕刻与打磨拼装 木工打磨 木工车间 双手"
   },
   {
     "id": 35,
@@ -744,7 +778,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Woodworking Studio",
     "duration": 3.6,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "035 chip off the excess part of the wood... chip off the excess part of the wood with a chisel. woodworking woodworking, carving & joinery third-person (left) right hand woodworking studio wood wooden woodworking carpenter carve carving chisel sand sanding saw joinery board 锤击凿子剔除木块 用凿子削去木材的多余部分 05_木工雕刻与打磨拼装 木工制作 木工工作室 右手"
   },
   {
     "id": 36,
@@ -763,7 +798,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 9.07,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "036 snap the pipe fittings into the installed plastic buckles snap the pipe fittings into the installed plastic buckles. hardware assembly mechanical & hardware assembly third-person (front) bimanual indoor tabletop hardware mechanical electric wire cable screw screwdriver pliers assemble tool 将管件卡入塑料卡扣 将管件卡入安装好的塑料卡扣中 06_五金机械与电工装配 手工制作 室内桌面 双手"
   },
   {
     "id": 37,
@@ -782,7 +818,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 6.27,
-    "resolution": "3840x2160"
+    "resolution": "3840x2160",
+    "searchTerms": "037 remove the oil-absorbing paper and flip the beef remove the oil-absorbing paper and flip the beef. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 揭开吸油纸翻转牛肉 拿开吸油纸并翻转牛肉 07_面点烘焙与模具压制 美食教程 厨房 双手"
   },
   {
     "id": 38,
@@ -801,7 +838,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 6.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "038 press the surface of the cake press the surface of the cake, and use a knife to slide along the inner wall of the mold to separate the cake from the mold. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 沿模具内壁划刀脱模 按压蛋糕表面，用刀沿模具内壁划动分离蛋糕与模具 07_面点烘焙与模具压制 烘焙教程 厨房 双手"
   },
   {
     "id": 39,
@@ -820,7 +858,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 8.7,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "039 spread cream on the surface of the cake... spread cream on the surface of the cake slice with a spatula. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 蛋糕片表面涂抹奶油 用抹刀将奶油涂抹在蛋糕片表面 07_面点烘焙与模具压制 美食制作 厨房 双手"
   },
   {
     "id": 40,
@@ -839,7 +878,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Indoor Tabletop",
     "duration": 8.77,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "040 spread yellow paste on the cake surface with... spread yellow paste on the cake surface with a spoon. baking & pastry baking, dough & pastry molding third-person (front) right hand indoor tabletop bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 用勺涂抹黄糖霜装饰 用勺子把黄色膏体涂抹在蛋糕表面 07_面点烘焙与模具压制 蛋糕装饰 室内桌面 右手"
   },
   {
     "id": 41,
@@ -858,7 +898,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Kitchen",
     "duration": 3.47,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "041 take the dough out of the basin take the dough out of the basin. baking & pastry baking, dough & pastry molding third-person (front) bimanual indoor kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 从金属盆中取出面团 把面团从盆中取出 07_面点烘焙与模具压制 美食制作 室内厨房 双手"
   },
   {
     "id": 42,
@@ -877,7 +918,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 5.97,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "042 spread the liquid evenly on the baking paper... spread the liquid evenly on the baking paper with a brush. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 刷匀烘焙纸上的油液 用刷子将烘焙纸上的液体涂抹均匀 07_面点烘焙与模具压制 手工制作 厨房 双手"
   },
   {
     "id": 43,
@@ -896,7 +938,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.3,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "043 fold the dough wrapper with filling in half... fold the dough wrapper with filling in half and press the edges. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 对折面皮并按压封边 将加了馅料的面皮对折按压边缘 07_面点烘焙与模具压制 美食制作 厨房 双手"
   },
   {
     "id": 44,
@@ -915,7 +958,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.0,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "044 wrap and arrange the wrapped dough embryo with... wrap and arrange the wrapped dough embryo with dough strips. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 面皮条缠绕整理面胚 用面皮条缠绕并整理包好的面胚 07_面点烘焙与模具压制 美食制作 厨房 双手"
   },
   {
     "id": 45,
@@ -934,7 +978,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "045 press and shape the dough on the baking pan press and shape the dough on the baking pan. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 按压整形烤盘上面团 按压整形烤盘上的面团 07_面点烘焙与模具压制 面食制作 厨房 双手"
   },
   {
     "id": 46,
@@ -953,7 +998,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 6.6,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "046 take the triangular cake piece out of the... take the triangular cake piece out of the cast iron pan. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 取出铸铁锅内蛋糕块 将铸铁锅中的三角蛋糕块取出 07_面点烘焙与模具压制 美食制作 厨房 双手"
   },
   {
     "id": 47,
@@ -972,7 +1018,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.43,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "047 press the dough to form a grid pattern press the dough to form a grid pattern. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 给面团按压网格纹路 给面团按压出网格纹路 07_面点烘焙与模具压制 面食制作 厨房 双手"
   },
   {
     "id": 48,
@@ -991,7 +1038,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Bakery Kitchen",
     "duration": 5.17,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "048 apply cream to the top of the cake... apply cream to the top of the cake with a spatula. baking & pastry baking, dough & pastry molding third-person (left) bimanual bakery kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 蛋糕顶部涂抹奶油 用抹刀将奶油涂抹到蛋糕顶部 07_面点烘焙与模具压制 蛋糕制作 室内厨房/烘焙工作室 双手"
   },
   {
     "id": 49,
@@ -1010,7 +1058,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Kitchen",
     "duration": 3.53,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "049 press the dough with the small mold press the dough with the small mold. baking & pastry baking, dough & pastry molding third-person (front) left hand kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 用小模具按压面团 用小模具按压面团 07_面点烘焙与模具压制 面食制作 厨房 左手"
   },
   {
     "id": 50,
@@ -1029,7 +1078,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 7.77,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "050 fold the rolled dough sheet fold the rolled dough sheet. baking & pastry baking, dough & pastry molding third-person (front) bimanual kitchen bake baking dough pastry flour roll rolling knead kneading pie dumpling bread cake 展开面皮铺入派盘 折叠擀好的面皮 07_面点烘焙与模具压制 烘焙教程 厨房 双手"
   },
   {
     "id": 51,
@@ -1048,7 +1098,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 3.7,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "051 cut the garlic into two halves with a knife cut the garlic into two halves with a knife. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用刀对半切开大蒜瓣 用刀将大蒜切成两半 08_果蔬刀工与食材处理 烹饪备菜 厨房 双手"
   },
   {
     "id": 52,
@@ -1067,7 +1118,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Kitchen",
     "duration": 8.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "052 grind the shrimp in the stone mortar with... grind the shrimp in the stone mortar with a pestle. culinary & cutting culinary cutting & food prep third-person (front) right hand kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用石杵研磨石臼虾仁 用石杵研磨石臼里的虾仁 08_果蔬刀工与食材处理 美食制作 厨房 右手"
   },
   {
     "id": 53,
@@ -1086,7 +1138,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "053 cut the lime with a knife cut the lime with a knife. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用刀切开青柠 用刀切开青柠 08_果蔬刀工与食材处理 美食制作 厨房 双手"
   },
   {
     "id": 54,
@@ -1105,7 +1158,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Vegetable Garden",
     "duration": 4.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "054 cut the cucumber stem with scissors cut the cucumber stem with scissors. culinary & cutting culinary cutting & food prep third-person (right) bimanual vegetable garden cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用剪刀剪断黄瓜茎秆 用剪刀剪断黄瓜茎秆 08_果蔬刀工与食材处理 采摘 室外菜园 双手"
   },
   {
     "id": 55,
@@ -1124,7 +1178,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Kitchen",
     "duration": 7.47,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "055 press the orange with the juicer's pressure lid... press the orange with the juicer's pressure lid for juicing. culinary & cutting culinary cutting & food prep third-person (front) left hand kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 按压榨汁机压盖榨橙汁 用榨汁机的压盖按压橙子进行榨汁 08_果蔬刀工与食材处理 制作饮品 厨房 左手"
   },
   {
     "id": 56,
@@ -1143,7 +1198,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 9.73,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "056 slice the kiwi slice the kiwi. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 猕猴桃削皮切片 将猕猴桃切片 08_果蔬刀工与食材处理 美食制作 厨房 双手"
   },
   {
     "id": 57,
@@ -1162,7 +1218,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 8.0,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "057 pour the potato chunks into the wok pour the potato chunks into the wok. culinary & cutting culinary cutting & food prep third-person (left) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 把土豆块倒入炒锅 把土豆块倒入锅中 08_果蔬刀工与食材处理 烹饪 厨房 双手"
   },
   {
     "id": 58,
@@ -1181,7 +1238,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 3.13,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "058 install the cut zucchini sections onto the slicer install the cut zucchini sections onto the slicer. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 把西葫芦装入切片器 将切好的西葫芦段安装到切片器上 08_果蔬刀工与食材处理 食物处理 厨房 双手"
   },
   {
     "id": 59,
@@ -1200,7 +1258,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Indoor Tabletop",
     "duration": 3.03,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "059 pick up the cut watermelon platter piece pick up the cut watermelon platter piece. culinary & cutting culinary cutting & food prep third-person (front) left hand indoor tabletop cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 拿起西瓜拼盘切块 拿起切好的西瓜拼盘切块 08_果蔬刀工与食材处理 美食制作/食用 室内桌面 左手"
   },
   {
     "id": 60,
@@ -1219,7 +1278,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Outdoor",
     "duration": 3.93,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "060 put dried chili peppers into the grinding cup put dried chili peppers into the grinding cup. culinary & cutting culinary cutting & food prep third-person (front) right hand outdoor cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 把干辣椒放入研磨杯 把干辣椒放入研磨杯中 08_果蔬刀工与食材处理 食材准备 室外 右手"
   },
   {
     "id": 61,
@@ -1238,7 +1298,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 5.0,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "061 cut half of the onion into small pieces cut half of the onion into small pieces. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 将半块洋葱切小块 将半块洋葱切成小块 08_果蔬刀工与食材处理 食材处理 厨房 双手"
   },
   {
     "id": 62,
@@ -1257,7 +1318,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 6.03,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "062 grind the spices in the mortar with a pestle grind the spices in the mortar with a pestle. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用石杵研磨石臼香料 用石杵研磨石臼内的香料 08_果蔬刀工与食材处理 烹饪教程 厨房 双手"
   },
   {
     "id": 63,
@@ -1276,7 +1338,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 10.13,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "063 grind wasabi with a grater grind wasabi with a grater. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用擦板研磨新鲜山葵 用擦板研磨山葵 08_果蔬刀工与食材处理 美食制作 厨房 双手"
   },
   {
     "id": 64,
@@ -1295,7 +1358,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor",
     "duration": 3.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "064 grind ingredients on a stone mill with a... grind ingredients on a stone mill with a stone roller. culinary & cutting culinary cutting & food prep third-person (front) bimanual outdoor cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用石碾研磨盘上食材 用石碾在石磨盘上研磨食材 08_果蔬刀工与食材处理 食物制作 室外 双手"
   },
   {
     "id": 65,
@@ -1314,7 +1378,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Kitchen",
     "duration": 7.5,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "065 pour the chopped ingredients into the wok pour the chopped ingredients into the wok. culinary & cutting culinary cutting & food prep third-person (front) left hand kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 将切碎食材倒入锅内 把切碎的食材倒入锅内 08_果蔬刀工与食材处理 烹饪 厨房 左手"
   },
   {
     "id": 66,
@@ -1333,7 +1398,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor",
     "duration": 8.87,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "066 slice the banana with a knife and put... slice the banana with a knife and put the slices into a plate containing egg liquid. culinary & cutting culinary cutting & food prep third-person (front) bimanual outdoor cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用刀将香蕉切片入盘 用刀将香蕉切片放入盛有蛋液的盘子中 08_果蔬刀工与食材处理 烹饪准备 室外 双手"
   },
   {
     "id": 67,
@@ -1352,7 +1418,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.33,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "067 peel the outer skin of the onion peel the outer skin of the onion. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 剥去洋葱外皮 剥去洋葱外皮 08_果蔬刀工与食材处理 美食制作 厨房 双手"
   },
   {
     "id": 68,
@@ -1371,7 +1438,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Vegetable Garden",
     "duration": 6.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "068 pull the garlic out of the soil pull the garlic out of the soil. culinary & cutting culinary cutting & food prep third-person (front) bimanual vegetable garden cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 从土壤中拔出大蒜 将大蒜从土壤中拔出 08_果蔬刀工与食材处理 园艺种植 室外菜园 双手"
   },
   {
     "id": 69,
@@ -1390,7 +1458,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 5.4,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "069 pour the white powdery ingredient into the diced... pour the white powdery ingredient into the diced onions in the frying pan. culinary & cutting culinary cutting & food prep third-person (left) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 向煎锅洋葱倒入配料 把白色粉状食材倒入煎锅中的洋葱丁里 08_果蔬刀工与食材处理 烹饪 厨房 双手"
   },
   {
     "id": 70,
@@ -1409,7 +1478,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 2.87,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "070 peel the zucchini with a peeler peel the zucchini with a peeler. culinary & cutting culinary cutting & food prep third-person (front) bimanual kitchen cook cooking culinary cut cutting slice slicing chop peel fruit vegetable knife kitchen food 用削皮器削西葫芦皮 用削皮器削西葫芦皮 08_果蔬刀工与食材处理 美食制作 厨房 双手"
   },
   {
     "id": 71,
@@ -1428,7 +1498,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Outdoor",
     "duration": 6.73,
-    "resolution": "3840x2160"
+    "resolution": "3840x2160",
+    "searchTerms": "071 prune the branches of the potted plant with... prune the branches of the potted plant with pruning shears. gardening gardening, pruning & transplanting third-person (front) right hand outdoor garden gardening plant flower pot soil prune pruning trim branch leaf transplant 用修枝剪修剪盆栽枝条 用修枝剪修剪盆栽的枝条 09_园艺盆栽与修剪移栽 园艺 室外 右手"
   },
   {
     "id": 72,
@@ -1447,7 +1518,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 4.1,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "072 press the soil around the root of the... press the soil around the root of the plant to fix the plant. gardening gardening, pruning & transplanting third-person (front) bimanual indoor tabletop garden gardening plant flower pot soil prune pruning trim branch leaf transplant 培土按压固定盆栽植株 按压植物根部周围的土壤固定植株 09_园艺盆栽与修剪移栽 植物种植 室内桌面 双手"
   },
   {
     "id": 73,
@@ -1466,7 +1538,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor",
     "duration": 4.83,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "073 cover the soil around the soil pit to... cover the soil around the soil pit to the root of the green plant and press it tightly. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor garden gardening plant flower pot soil prune pruning trim branch leaf transplant 覆土栽种绿植并压实 将土坑周围的泥土覆盖到绿植根系处并按压紧实 09_园艺盆栽与修剪移栽 园艺 室外 双手"
   },
   {
     "id": 74,
@@ -1485,7 +1558,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Vegetable Garden",
     "duration": 8.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "074 fill the root of the vegetable seedling with... fill the root of the vegetable seedling with soil and press to fix it. gardening gardening, pruning & transplanting third-person (front) bimanual vegetable garden garden gardening plant flower pot soil prune pruning trim branch leaf transplant 填土压实固定菜苗 用泥土填埋菜苗根部并按压固定 09_园艺盆栽与修剪移栽 园艺种植 室外菜园 双手"
   },
   {
     "id": 75,
@@ -1504,7 +1578,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Courtyard",
     "duration": 3.97,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "075 take the aloe vera out of the flower... take the aloe vera out of the flower pot and put it on the grass. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor courtyard garden gardening plant flower pot soil prune pruning trim branch leaf transplant 从花盆中取出芦荟 将芦荟从花盆中取出放到草地上 09_园艺盆栽与修剪移栽 园艺操作 室外庭院 双手"
   },
   {
     "id": 76,
@@ -1523,7 +1598,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Lawn",
     "duration": 6.6,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "076 insert the treated banana bud into the soil... insert the treated banana bud into the soil in the flower pot. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor lawn garden gardening plant flower pot soil prune pruning trim branch leaf transplant 将香蕉花苞插入盆土 把处理好的香蕉花苞插入花盆的土壤中 09_园艺盆栽与修剪移栽 植物种植教程 室外草地 双手"
   },
   {
     "id": 77,
@@ -1542,7 +1618,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Worksite",
     "duration": 6.63,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "077 put the u-shaped steel bar into the soil... put the u-shaped steel bar into the soil trench, adjust the position and then tap it with a hammer to embed it into the soil. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor worksite garden gardening plant flower pot soil prune pruning trim branch leaf transplant 将u形支架敲入土槽 将u形钢筋放入土槽中，调整位置后用锤子敲击使其嵌入土壤 09_园艺盆栽与修剪移栽 钢筋施工 室外工地 双手"
   },
   {
     "id": 78,
@@ -1561,7 +1638,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor",
     "duration": 8.13,
-    "resolution": "2560x1440"
+    "resolution": "2560x1440",
+    "searchTerms": "078 press the soil in the right flower pot press the soil in the right flower pot. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor garden gardening plant flower pot soil prune pruning trim branch leaf transplant 按压压实花盆里的土壤 按压右侧花盆里的土壤 09_园艺盆栽与修剪移栽 盆栽种植 室外 双手"
   },
   {
     "id": 79,
@@ -1580,7 +1658,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor",
     "duration": 3.87,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "079 place the seedling into the soil hole and... place the seedling into the soil hole and compact the soil around the root. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor garden gardening plant flower pot soil prune pruning trim branch leaf transplant 栽种幼苗并压实土壤 把幼苗放入土穴中，压实根部周围的土壤 09_园艺盆栽与修剪移栽 种植 室外 双手"
   },
   {
     "id": 80,
@@ -1599,7 +1678,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Balcony",
     "duration": 6.33,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "080 press the soil around the root of the... press the soil around the root of the seedling to fix it. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor balcony garden gardening plant flower pot soil prune pruning trim branch leaf transplant 压实盆土固定幼苗 按压幼苗根部周围的土壤进行固定 09_园艺盆栽与修剪移栽 绿植种植 室外阳台 双手"
   },
   {
     "id": 81,
@@ -1618,7 +1698,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Field",
     "duration": 3.1,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "081 smooth and arrange the soil on the leaf... smooth and arrange the soil on the leaf by hand, then cover the soil with the leaf. gardening gardening, pruning & transplanting third-person (front) bimanual outdoor field garden gardening plant flower pot soil prune pruning trim branch leaf transplant 铺平泥土并折叶覆盖 用手铺平整理叶片上的泥土，将叶片盖在泥土上 09_园艺盆栽与修剪移栽 手工制作 室外野外 双手"
   },
   {
     "id": 82,
@@ -1637,7 +1718,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Plant Nursery",
     "duration": 7.1,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "082 insert the cut branches into the potting soil insert the cut branches into the potting soil. gardening gardening, pruning & transplanting third-person (front) bimanual plant nursery garden gardening plant flower pot soil prune pruning trim branch leaf transplant 将剪下枝条插入盆土 将剪下的枝条插入盆栽土壤中 09_园艺盆栽与修剪移栽 盆景修剪教程 室外苗圃 双手"
   },
   {
     "id": 83,
@@ -1656,7 +1738,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 4.87,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "083 glue the cut cotton swabs to the red... glue the cut cotton swabs to the red ring with a hot melt glue gun. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor tabletop block blocks toy model assemble glue bond bonding stick craft 热熔胶粘棉签至红环 用热熔胶将剪断的棉签粘贴到红色圆环上 10_积木模型与手工粘合 手工 室内桌面 双手"
   },
   {
     "id": 84,
@@ -1675,7 +1758,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor",
     "duration": 8.53,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "084 press and paste the white tape on the... press and paste the white tape on the edge of the turquoise material downward to fix it. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor block blocks toy model assemble glue bond bonding stick craft 折叠并按压材料包角 将蓝绿色材料边缘的白色胶带向下按压粘贴固定 10_积木模型与手工粘合 手工 室内 双手"
   },
   {
     "id": 85,
@@ -1694,7 +1778,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 7.2,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "085 install multiple pink lego blocks on the blue... install multiple pink lego blocks on the blue base plate. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor tabletop block blocks toy model assemble glue bond bonding stick craft 在蓝色底板拼装积木 将多个粉色乐高块安装到蓝色底板上 10_积木模型与手工粘合 乐高拼装 室内桌面 双手"
   },
   {
     "id": 86,
@@ -1713,7 +1798,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Left Hand",
     "environment": "Tabletop",
     "duration": 5.4,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "086 turn the handwheel of the mini mixer to... turn the handwheel of the mini mixer to pour the mixed slurry into the small bucket. blocks & bonding model assembly & craft bonding third-person (front) left hand tabletop block blocks toy model assemble glue bond bonding stick craft 转动迷你搅拌机倒浆 转动迷你搅拌机的手轮，将搅拌好的浆液倒入小桶中 10_积木模型与手工粘合 操作模型机器 桌面 左手"
   },
   {
     "id": 87,
@@ -1732,7 +1818,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Studio",
     "duration": 4.7,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "087 press the tape press the tape to make it stick firmly. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor studio block blocks toy model assemble glue bond bonding stick craft 粘贴并按压纸板胶带 按压胶带使其粘贴牢固 10_积木模型与手工粘合 手工制作 室内工作室 双手"
   },
   {
     "id": 88,
@@ -1751,7 +1838,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 2.83,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "088 fold the assembled building blocks fold the assembled building blocks. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor tabletop block blocks toy model assemble glue bond bonding stick craft 折叠铰链拼接积木块 折叠拼接好的积木 10_积木模型与手工粘合 手工 室内桌面 双手"
   },
   {
     "id": 89,
@@ -1770,7 +1858,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 5.27,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "089 install the lego minifigure into the lego building scene install the lego minifigure into the lego building scene. blocks & bonding model assembly & craft bonding third-person (front) bimanual indoor tabletop block blocks toy model assemble glue bond bonding stick craft 将积木人仔装入场景 将乐高小人安装到乐高积木场景中 10_积木模型与手工粘合 乐高搭建 室内桌面 双手"
   },
   {
     "id": 90,
@@ -1789,7 +1878,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Indoor Tabletop",
     "duration": 3.17,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "090 pour water from the bucket into the sandy... pour water from the bucket into the sandy area enclosed by building blocks. blocks & bonding model assembly & craft bonding third-person (front) right hand indoor tabletop block blocks toy model assemble glue bond bonding stick craft 将桶中水倒入积木沙地 将桶内的水倒入积木围起的沙地中 10_积木模型与手工粘合 手工实验 室内桌面 右手"
   },
   {
     "id": 91,
@@ -1808,7 +1898,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Tabletop",
     "duration": 4.23,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "091 insert incense sticks into the glass jar insert incense sticks into the glass jar. vessels & sealing vessel arrangement & sealing third-person (front) bimanual indoor tabletop vessel box jar bottle lid seal pack container organize 将香棒插入玻璃罐中 将香棒插入玻璃罐中 11_器皿封装与收纳整理 手工 室内桌面 双手"
   },
   {
     "id": 92,
@@ -1827,7 +1918,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Outdoor Courtyard",
     "duration": 3.17,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "092 insert flowers into the glass jar filled with... insert flowers into the glass jar filled with water and glass balls. vessels & sealing vessel arrangement & sealing third-person (front) right hand outdoor courtyard vessel box jar bottle lid seal pack container organize 将鲜花插入盛水玻璃罐 将花插入装水和玻璃球的玻璃罐中 11_器皿封装与收纳整理 手工 室外庭院 右手"
   },
   {
     "id": 93,
@@ -1846,7 +1938,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 4.0,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "093 cut the plastic wrap with scissors cut the plastic wrap with scissors. vessels & sealing vessel arrangement & sealing third-person (left) bimanual kitchen vessel box jar bottle lid seal pack container organize 用剪刀裁断保鲜膜 用剪刀剪断保鲜膜 11_器皿封装与收纳整理 面食制作教程 厨房 双手"
   },
   {
     "id": 94,
@@ -1865,7 +1958,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Indoor Studio",
     "duration": 3.23,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "094 apply the gray paste onto the black plate apply the gray paste onto the black plate. coating & brushing brushing, coating & surface filling third-person (front) bimanual indoor studio coat coating brush brushing paint painting ink stamp dye color fill surface 在黑色板材上涂抹膏体 把灰色膏体涂抹在黑色板材上 12_涂刷调色与印章拓印 手工 室内工作室 双手"
   },
   {
     "id": 95,
@@ -1884,7 +1978,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 3.5,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "095 grab powder and spread it on the cutting board grab powder and spread it on the cutting board. coating & brushing brushing, coating & surface filling third-person (front) bimanual kitchen coat coating brush brushing paint painting ink stamp dye color fill surface 抓面粉撒抹在木案板上 抓取粉末涂抹在案板上 12_涂刷调色与印章拓印 美食制作 厨房 双手"
   },
   {
     "id": 96,
@@ -1903,7 +1998,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Right Hand",
     "environment": "Kitchen",
     "duration": 9.37,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "096 dip the brush in egg liquid and apply... dip the brush in egg liquid and apply it to the spring roll wrapper to seal it. coating & brushing brushing, coating & surface filling third-person (front) right hand kitchen coat coating brush brushing paint painting ink stamp dye color fill surface 蘸蛋液涂抹春卷皮封口 用刷子蘸蛋液涂抹到春卷皮上封口 12_涂刷调色与印章拓印 美食制作 厨房 右手"
   },
   {
     "id": 97,
@@ -1922,7 +2018,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 3.83,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "097 pour the dark batter into the oval baking... pour the dark batter into the oval baking pan on the right, and use a spatula to scrape the batter from the container. coating & brushing brushing, coating & surface filling third-person (front) bimanual kitchen coat coating brush brushing paint painting ink stamp dye color fill surface 将深色面糊刮入烤盘 将深色面糊倒入右侧的椭圆形烤盘中，用刮刀辅助刮下容器内的面糊 12_涂刷调色与印章拓印 美食制作教程 厨房 双手"
   },
   {
     "id": 98,
@@ -1941,7 +2038,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 5.83,
-    "resolution": "1280x720"
+    "resolution": "1280x720",
+    "searchTerms": "098 pour the powder from the white ramekin into... pour the powder from the white ramekin into the stainless steel basin, and scrape the remaining powder in the ramekin into the stainless steel basin with a spatula. coating & brushing brushing, coating & surface filling third-person (left) bimanual kitchen coat coating brush brushing paint painting ink stamp dye color fill surface 倒入碗中粉末并刮净 把白色烤碗里的粉末倒入不锈钢盆中，用刮刀将烤碗内残留的粉末刮入不锈钢盆 12_涂刷调色与印章拓印 烘焙 厨房 双手"
   },
   {
     "id": 99,
@@ -1960,7 +2058,8 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Kitchen",
     "duration": 7.63,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "099 spread the mixture in the glass baking pan... spread the mixture in the glass baking pan evenly with a spatula. coating & brushing brushing, coating & surface filling third-person (front) bimanual kitchen coat coating brush brushing paint painting ink stamp dye color fill surface 用刮刀铺平烤盘面糊 用刮刀将玻璃烤盘中的混合物铺平 12_涂刷调色与印章拓印 美食制作 厨房 双手"
   },
   {
     "id": 100,
@@ -1979,6 +2078,7 @@ window.WEBVLA_EPISODES = [
     "hand": "Bimanual",
     "environment": "Outdoor Worksite",
     "duration": 3.7,
-    "resolution": "1920x1080"
+    "resolution": "1920x1080",
+    "searchTerms": "100 apply and fill the cement on the mold... apply and fill the cement on the mold surface with a trowel. coating & brushing brushing, coating & surface filling third-person (front) bimanual outdoor worksite coat coating brush brushing paint painting ink stamp dye color fill surface 涂抹填充模具水泥 用抹泥刀涂抹填充模具表面的水泥 12_涂刷调色与印章拓印 手工制作 室外工地 双手"
   }
 ];

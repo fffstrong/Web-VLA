@@ -162,27 +162,14 @@
   };
 
   /* ------------------------------------------------------------------------
-     2. HERO 100-VIDEO DYNAMIC INWARD CONVERGENCE CHOREOGRAPHER
+     2. SHARED 4-ATLAS VIDEO POOL (100 LIVE CLIPS WITH ONLY 4 DECODERS)
      ------------------------------------------------------------------------ */
-  function initHeroChoreography() {
-    const heroStage = document.getElementById('hero-stage');
-    const canvas = document.getElementById('hero-canvas');
-    const siteNav = document.getElementById('site-nav');
-    const statusBadge = document.getElementById('hero-intro-status');
-    const statusText = document.getElementById('hero-status-text');
-    const skipBtn = document.getElementById('hud-skip-btn');
-    const wallBtn = document.getElementById('hud-wall-btn');
-    const exitWallBtn = document.getElementById('exit-wall-btn');
-    const tooltip = document.getElementById('hero-tile-tooltip');
-    if (!canvas || !heroStage) return;
+  const atlasVideos = [];
+  const atlasPosters = [];
 
-    const ctx = canvas.getContext('2d', { alpha: false });
-
-    // Load 4 5x5 video atlases + instant JPEG fallback posters
-    const atlasVideos = [];
-    const atlasPosters = [];
+  function initSharedAtlasPool() {
+    if (atlasVideos.length > 0) return;
     const pool = document.getElementById('hero-atlas-pool');
-
     for (let a = 0; a < 4; a++) {
       const img = new Image();
       img.src = `assets/atlas/atlas_${a}.jpg`;
@@ -198,19 +185,58 @@
       vid.setAttribute('muted', '');
       vid.setAttribute('playsinline', '');
       vid.src = `assets/atlas/atlas_${a}.mp4`;
-      pool.appendChild(vid);
+      if (pool) pool.appendChild(vid);
+      vid.addEventListener('canplay', () => {
+        vid.muted = true;
+        vid.play().catch(() => {});
+      });
       vid.play().catch(() => {});
       atlasVideos.push(vid);
     }
 
-    // Resume video playback on any user interaction if browser had strict autoplay
     const ensurePlay = () => {
       atlasVideos.forEach(v => {
+        v.muted = true;
         if (v.paused) v.play().catch(() => {});
       });
     };
     window.addEventListener('pointerdown', ensurePlay, { passive: true });
     window.addEventListener('keydown', ensurePlay, { passive: true });
+    window.addEventListener('scroll', ensurePlay, { passive: true });
+    setInterval(ensurePlay, 1500);
+  }
+
+  function getAtlasDrawable(aIdx) {
+    const v = atlasVideos[aIdx];
+    if (v && v.readyState >= 2) return v;
+    const p = atlasPosters[aIdx];
+    if (p && p.complete && p.naturalWidth > 0) return p;
+    return null;
+  }
+
+  /* ------------------------------------------------------------------------
+     2B. HERO 100-VIDEO DYNAMIC INWARD CONVERGENCE CHOREOGRAPHER
+     ------------------------------------------------------------------------ */
+  function initHeroChoreography() {
+    initSharedAtlasPool();
+    const heroStage = document.getElementById('hero-stage');
+    const canvas = document.getElementById('hero-canvas');
+    const siteNav = document.getElementById('site-nav');
+    const statusBadge = document.getElementById('hero-intro-status');
+    const statusText = document.getElementById('hero-status-text');
+    const skipBtn = document.getElementById('hud-skip-btn');
+    const wallBtn = document.getElementById('hud-wall-btn');
+    const exitWallBtn = document.getElementById('exit-wall-btn');
+    const tooltip = document.getElementById('hero-tile-tooltip');
+    if (!canvas || !heroStage) return;
+
+    const ctx = canvas.getContext('2d', { alpha: false });
+    const ensurePlay = () => {
+      atlasVideos.forEach(v => {
+        v.muted = true;
+        if (v.paused) v.play().catch(() => {});
+      });
+    };
 
     const COLS = 10;
     const ROWS = 10;
@@ -483,14 +509,6 @@
       }
     }
 
-    function getAtlasDrawable(aIdx) {
-      const v = atlasVideos[aIdx];
-      if (v && v.readyState >= 2) return v;
-      const p = atlasPosters[aIdx];
-      if (p && p.complete && p.naturalWidth > 0) return p;
-      return null;
-    }
-
     // Start clock once atlas_0 has at least poster or video ready (or max 300ms)
     let bootWaitStart = performance.now();
     function renderFrame(now) {
@@ -673,12 +691,15 @@
   }
 
   /* ------------------------------------------------------------------------
-     3. INTERACTIVE 100-EPISODE DATASET EXPLORER + LIGHTBOX MODAL
+     3. INTERACTIVE 100-EPISODE DATASET EXPLORER + LIVE CANVAS STREAMING
      ------------------------------------------------------------------------ */
   function initEpisodeExplorer() {
+    initSharedAtlasPool();
     const catContainer = document.getElementById('explorer-cat-pills');
     const handContainer = document.getElementById('explorer-sub-pills');
     const searchInput = document.getElementById('explorer-search');
+    const searchClear = document.getElementById('explorer-search-clear');
+    const quickRow = document.getElementById('explorer-quick-queries');
     const grid = document.getElementById('episode-grid');
     const countLabel = document.getElementById('explorer-count-label');
     const showAllBtn = document.getElementById('explorer-show-all-btn');
@@ -690,20 +711,85 @@
     let showAll = false;
     const INITIAL_LIMIT = 16;
 
-    // IntersectionObserver to play visible videos & pause offscreen ones smoothly
-    const videoObserver = new IntersectionObserver((entries) => {
+    // Live Canvas Painter: draws 24fps live video onto every visible card from the 4 shared atlases!
+    // Zero extra WebMediaPlayer decoders, zero buffering stalls, zero frozen static posters.
+    const visibleCanvases = new Set();
+
+    function paintOneCanvas(cvs) {
+      const a = Number(cvs.dataset.atlas);
+      const aIdx = Number(cvs.dataset.aidx);
+      const src = getAtlasDrawable(a);
+      const c2d = cvs._ctx || (cvs._ctx = cvs.getContext('2d', { alpha: false }));
+      if (src) {
+        const sx = (aIdx % 5) * 320;
+        const sy = Math.floor(aIdx / 5) * 180;
+        c2d.drawImage(src, sx, sy, 320, 180, 0, 0, 320, 180);
+      }
+    }
+
+    const canvasObserver = new IntersectionObserver((entries) => {
       entries.forEach(entry => {
-        const vid = entry.target;
+        const cvs = entry.target;
         if (entry.isIntersecting) {
-          if (!vid.src && vid.dataset.src) {
-            vid.src = vid.dataset.src;
-          }
-          vid.play().catch(() => {});
+          visibleCanvases.add(cvs);
+          paintOneCanvas(cvs);
         } else {
-          if (!vid.paused) vid.pause();
+          visibleCanvases.delete(cvs);
         }
       });
-    }, { rootMargin: '160px 0px', threshold: 0.1 });
+    }, { rootMargin: '220px 0px', threshold: 0.01 });
+
+    function explorerAnimLoop() {
+      requestAnimationFrame(explorerAnimLoop);
+      if (visibleCanvases.size === 0) return;
+      visibleCanvases.forEach(paintOneCanvas);
+    }
+    requestAnimationFrame(explorerAnimLoop);
+
+    // Lightweight English stemmer for natural action/object search
+    function stemWord(w) {
+      if (w.length <= 3) return w;
+      if (w.endsWith('ing') && w.length > 5) {
+        let base = w.slice(0, -3);
+        if (base.length >= 3 && base[base.length - 1] === base[base.length - 2]) {
+          base = base.slice(0, -1); // cutting -> cut, wrapping -> wrap
+        }
+        return base;
+      }
+      if (w.endsWith('ies') && w.length > 4) return w.slice(0, -3) + 'y';
+      if (w.endsWith('es') && w.length > 4) return w.slice(0, -2);
+      if (w.endsWith('ed') && w.length > 4) return w.slice(0, -2);
+      if (w.endsWith('s') && !w.endsWith('ss') && w.length > 3) return w.slice(0, -1);
+      return w;
+    }
+
+    function escapeHtml(s) {
+      return s.replace(/[&<>"']/g, ch => (
+        { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[ch]
+      ));
+    }
+
+    function escapeRegex(s) {
+      return s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
+    }
+
+    function highlightInstruction(text, rawQuery) {
+      const safe = escapeHtml(text);
+      if (!rawQuery) return safe;
+      const tokens = rawQuery
+        .split(/[\s,;&|/]+/)
+        .map(t => t.trim())
+        .filter(t => t.length >= 2 && /^[a-z0-9-]+$/i.test(t));
+      if (!tokens.length) return safe;
+      const stems = tokens.map(t => stemWord(t.toLowerCase()));
+      const patternParts = Array.from(new Set([...tokens, ...stems]))
+        .filter(t => t.length >= 2)
+        .sort((a, b) => b.length - a.length)
+        .map(escapeRegex);
+      if (!patternParts.length) return safe;
+      const re = new RegExp(`\\b((?:${patternParts.join('|')})[a-z]*)`, 'gi');
+      return safe.replace(re, '<mark class="search-hl">$1</mark>');
+    }
 
     // Render 12 category pills
     catContainer.innerHTML = CATEGORIES.map(c => `
@@ -713,11 +799,30 @@
       </button>
     `).join('');
 
+    function syncFilterPillsUI() {
+      catContainer.querySelectorAll('.filter-pill').forEach(b => {
+        b.classList.toggle('active', b.dataset.cat === activeCat);
+      });
+      if (handContainer) {
+        handContainer.querySelectorAll('.filter-pill').forEach(b => {
+          b.classList.toggle('active', b.dataset.sub === activeSub);
+        });
+      }
+      if (quickRow) {
+        quickRow.querySelectorAll('.quick-chip').forEach(ch => {
+          ch.classList.toggle('active', searchQuery === ch.dataset.q);
+        });
+      }
+      if (searchClear) {
+        searchClear.style.display = searchQuery ? 'inline-flex' : 'none';
+      }
+    }
+
     catContainer.addEventListener('click', (e) => {
       const btn = e.target.closest('.filter-pill');
       if (!btn) return;
       activeCat = btn.dataset.cat;
-      catContainer.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+      syncFilterPillsUI();
       renderEpisodes();
     });
 
@@ -726,15 +831,55 @@
         const btn = e.target.closest('.filter-pill');
         if (!btn) return;
         activeSub = btn.dataset.sub;
-        handContainer.querySelectorAll('.filter-pill').forEach(b => b.classList.toggle('active', b === btn));
+        syncFilterPillsUI();
         renderEpisodes();
       });
     }
 
+    function applySearchQuery(val) {
+      searchQuery = val.trim().toLowerCase();
+      // If user typed a search query while locked inside a narrow category that yields 0 hits,
+      // automatically unlock to All Episodes so valid matches appear immediately!
+      if (searchQuery && (activeCat !== 'all' || activeSub !== 'all')) {
+        const scoped = computeMatches(activeCat, activeSub, searchQuery);
+        if (scoped.length === 0) {
+          const globalHits = computeMatches('all', 'all', searchQuery);
+          if (globalHits.length > 0) {
+            activeCat = 'all';
+            activeSub = 'all';
+          }
+        }
+      }
+      syncFilterPillsUI();
+      renderEpisodes();
+    }
+
     if (searchInput) {
       searchInput.addEventListener('input', () => {
-        searchQuery = searchInput.value.trim().toLowerCase();
-        renderEpisodes();
+        applySearchQuery(searchInput.value);
+      });
+    }
+
+    if (searchClear && searchInput) {
+      searchClear.addEventListener('click', () => {
+        searchInput.value = '';
+        applySearchQuery('');
+        searchInput.focus();
+      });
+    }
+
+    if (quickRow && searchInput) {
+      quickRow.addEventListener('click', (e) => {
+        const chip = e.target.closest('.quick-chip');
+        if (!chip) return;
+        const q = chip.dataset.q;
+        if (searchQuery === q) {
+          searchInput.value = '';
+          applySearchQuery('');
+        } else {
+          searchInput.value = q;
+          applySearchQuery(q);
+        }
       });
     }
 
@@ -747,32 +892,93 @@
 
     let currentFiltered = EPISODES;
 
-    function getFilteredEpisodes() {
-      return EPISODES.filter(ep => {
-        if (activeCat !== 'all' && ep.category !== activeCat) return false;
-        if (activeSub === 'bimanual' && ep.hand !== 'Bimanual') return false;
-        if (activeSub === 'single' && ep.hand === 'Bimanual') return false;
-        if (activeSub === 'front' && ep.viewId !== 'exo-front') return false;
-        if (activeSub === 'side' && ep.viewId === 'exo-front') return false;
-        if (searchQuery) {
-          const hay = `${ep.code} ${ep.instruction} ${ep.categoryFull} ${ep.environment} ${ep.viewpoint} ${ep.hand}`.toLowerCase();
-          if (!hay.includes(searchQuery)) return false;
+    function matchField(fieldText, tok, stem, isAscii) {
+      if (!isAscii) {
+        return fieldText.includes(tok);
+      }
+      const reTok = new RegExp(`\\b${escapeRegex(tok)}`, 'i');
+      if (reTok.test(fieldText)) return true;
+      if (stem.length >= 3 && stem !== tok) {
+        const reStem = new RegExp(`\\b${escapeRegex(stem)}`, 'i');
+        if (reStem.test(fieldText)) return true;
+      }
+      return false;
+    }
+
+    function scoreEpisode(ep, tokens) {
+      if (!tokens.length) return 1;
+      const instr = ep.instruction.toLowerCase();
+      const title = ep.title.toLowerCase();
+      const cat = `${ep.categoryShort} ${ep.categoryFull}`.toLowerCase();
+      const blob = ep.searchTerms || `${ep.code} ${instr} ${cat} ${ep.environment} ${ep.viewpoint} ${ep.hand}`.toLowerCase();
+
+      let totalScore = 0;
+      for (const tok of tokens) {
+        const stem = stemWord(tok);
+        const isAscii = /^[a-z0-9#-]+$/i.test(tok);
+        let tokScore = 0;
+        if (ep.code === tok || `#${ep.code}` === tok || String(ep.id) === tok) {
+          tokScore += 25;
         }
-        return true;
-      });
+        if (matchField(title, tok, stem, isAscii)) {
+          tokScore += 9;
+        }
+        if (matchField(instr, tok, stem, isAscii)) {
+          tokScore += 7;
+        }
+        if (matchField(cat, tok, stem, isAscii)) {
+          tokScore += 4;
+        }
+        if (matchField(blob, tok, stem, isAscii)) {
+          tokScore += 2;
+        }
+        if (tokScore === 0) return 0; // All tokens in multi-word query must match!
+        totalScore += tokScore;
+      }
+      return totalScore;
+    }
+
+    function computeMatches(catFilter, subFilter, rawQuery) {
+      const tokens = rawQuery
+        ? rawQuery.split(/[\s,;&|/]+/).map(t => t.trim()).filter(Boolean)
+        : [];
+      const scored = [];
+      for (const ep of EPISODES) {
+        if (catFilter !== 'all' && ep.category !== catFilter) continue;
+        if (subFilter === 'bimanual' && ep.hand !== 'Bimanual') continue;
+        if (subFilter === 'single' && ep.hand === 'Bimanual') continue;
+        if (subFilter === 'front' && ep.viewId !== 'exo-front') continue;
+        if (subFilter === 'side' && ep.viewId === 'exo-front') continue;
+        const sc = scoreEpisode(ep, tokens);
+        if (sc > 0) {
+          scored.push({ ep, sc });
+        }
+      }
+      if (tokens.length > 0) {
+        scored.sort((a, b) => b.sc - a.sc || a.ep.id - b.ep.id);
+      }
+      return scored.map(x => x.ep);
     }
 
     function renderEpisodes() {
-      videoObserver.disconnect();
-      currentFiltered = getFilteredEpisodes();
-      const visible = showAll ? currentFiltered : currentFiltered.slice(0, INITIAL_LIMIT);
+      canvasObserver.disconnect();
+      visibleCanvases.clear();
+
+      currentFiltered = computeMatches(activeCat, activeSub, searchQuery);
+      // When searching or filtering a specific category, show all matching episodes immediately!
+      const effectiveShowAll = showAll || Boolean(searchQuery) || activeCat !== 'all';
+      const visible = effectiveShowAll ? currentFiltered : currentFiltered.slice(0, INITIAL_LIMIT);
 
       if (countLabel) {
-        countLabel.textContent = `Showing ${visible.length} of ${currentFiltered.length} matching episodes (from 100 curated Stage 1 clips across 12 manipulation domains)`;
+        if (searchQuery) {
+          countLabel.textContent = `Found ${currentFiltered.length} live video episode${currentFiltered.length === 1 ? '' : 's'} matching "${searchQuery}"`;
+        } else {
+          countLabel.textContent = `Showing ${visible.length} of ${currentFiltered.length} live episodes (across 12 manipulation domains)`;
+        }
       }
 
       if (showAllBtn) {
-        if (currentFiltered.length <= INITIAL_LIMIT) {
+        if (currentFiltered.length <= INITIAL_LIMIT || Boolean(searchQuery) || activeCat !== 'all') {
           showAllBtn.style.display = 'none';
         } else {
           showAllBtn.style.display = 'inline-flex';
@@ -782,10 +988,20 @@
         }
       }
 
+      if (visible.length === 0) {
+        grid.innerHTML = `
+          <div style="grid-column:1/-1;text-align:center;padding:38px 20px;background:rgba(15,23,42,0.6);border:1px dashed rgba(148,163,184,0.3);border-radius:16px;color:#cbd5e1;">
+            <div style="font-size:1.02rem;font-weight:600;margin-bottom:8px;">No episodes matched "${escapeHtml(searchQuery)}"</div>
+            <div style="font-size:0.85rem;color:#94a3b8;">Try keywords like <code>fold</code>, <code>dough</code>, <code>wood</code>, <code>slice</code>, <code>origami</code>, <code>sewing</code>, <code>garden</code>, <code>clay</code>, or <code>brush</code>.</div>
+          </div>
+        `;
+        return;
+      }
+
       grid.innerHTML = visible.map(ep => `
         <article class="episode-card" data-ep-id="${ep.id}">
           <div class="episode-thumb">
-            <video muted loop playsinline preload="none" poster="${ep.poster}" data-src="${ep.video}"></video>
+            <canvas class="episode-canvas" width="320" height="180" data-atlas="${ep.atlas}" data-aidx="${ep.atlasIdx}"></canvas>
             <div class="episode-badge-top">
               <span class="ep-tag">#${ep.code} · ${ep.duration.toFixed(1)}s</span>
               <span class="ep-tag ep-tag-accent">${ep.hand}</span>
@@ -795,7 +1011,7 @@
             <div class="episode-cat-line">
               <span>${ep.categoryShort}</span>
             </div>
-            <p class="episode-desc">${ep.instruction}</p>
+            <p class="episode-desc">${highlightInstruction(ep.instruction, searchQuery)}</p>
             <div class="episode-meta-foot">
               <span>${ep.viewpoint}</span>
               <span>${ep.environment}</span>
@@ -804,7 +1020,10 @@
         </article>
       `).join('');
 
-      grid.querySelectorAll('video').forEach(v => videoObserver.observe(v));
+      grid.querySelectorAll('canvas.episode-canvas').forEach(cvs => {
+        paintOneCanvas(cvs);
+        canvasObserver.observe(cvs);
+      });
     }
 
     grid.addEventListener('click', (e) => {
@@ -828,8 +1047,11 @@
       const ep = EPISODES.find(x => x.id === epId) || EPISODES[0];
       if (!ep || !modal) return;
       currentModalId = ep.id;
+      modalVid.defaultMuted = true;
+      modalVid.muted = true;
       modalVid.poster = ep.poster;
       modalVid.src = ep.video;
+      modalVid.load();
       modalVid.play().catch(() => {});
       modalTitle.textContent = `Episode #${ep.code} · ${ep.categoryFull}`;
       modalInstr.textContent = ep.instruction;
