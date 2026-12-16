@@ -1,6 +1,6 @@
 # Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos
 
-**[Project Page](https://fffstrong.github.io/Web-VLA/)** · **[Paper (PDF)](#)** · **[arXiv](#)** · **[Code](https://github.com/fffstrong/webvla)**
+**[Project Page](https://fffstrong.github.io/Web-VLA/)** · **[Paper (PDF)](https://fffstrong.github.io/Web-VLA/Web_VLA.pdf)** · **[arXiv](#)** · **[Code](https://github.com/fffstrong/webvla)**
 
 - **Authors**: Feng Jiang\*<sup>1,2</sup>, YuAn Wang\*‡<sup>2</sup>, Yuntian Wang\*<sup>2</sup>, Yue Zhang<sup>2</sup>, Shawn Xie<sup>1</sup>, Yu Sun†<sup>2</sup>, Yifan Xie<sup>2</sup>, Qian Li<sup>2</sup>, Ruijun Zhang<sup>2</sup>, Siyuan Ma<sup>2</sup>, Xueyu Song<sup>2</sup>, Yunpeng Mei<sup>2</sup>, Yuanqi Yao<sup>2</sup>, Jasper Lu<sup>1</sup>, Zhenhao Shen<sup>1</sup>, Haocheng Wang<sup>3</sup>, Jinzhong Gu<sup>3</sup>, Jiaqi Liang<sup>1</sup>, Ruihai Wu‡<sup>3</sup>
 - **Affiliations**: <sup>1</sup>Peking University · <sup>2</sup>ByteDance · <sup>3</sup>University of California, Berkeley
