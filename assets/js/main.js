@@ -1352,6 +1352,15 @@
       });
     });
 
+    // Prevent placeholder empty links (href="#") from jumping the page until real arXiv/PDF URLs are filled in
+    document.querySelectorAll('a[data-empty-link="true"]').forEach(a => {
+      a.addEventListener('click', (e) => {
+        if (a.getAttribute('href') === '#' || !a.getAttribute('href')) {
+          e.preventDefault();
+        }
+      });
+    });
+
     // BibTeX Copy Button
     const copyBtn = document.getElementById('copy-bib-btn');
     const bibCode = document.getElementById('bibtex-code');
