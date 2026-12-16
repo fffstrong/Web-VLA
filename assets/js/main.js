@@ -1228,6 +1228,130 @@
       applyOodAxis('avg');
     }
 
+    // Real-World 5-Task OOD Execution Videos (Playback speed + Fullscreen HD Modal)
+    const REAL_OOD_VIDEOS = [
+      {
+        title: 'Task 01 · Fold Cloth (PiPER Dual-Arm)',
+        ood: 'Unseen cloth',
+        desc: 'Autonomous bimanual folding of an unseen cream fleece jacket (trained solely on grey fleece jacket demonstrations in ID).',
+        video: 'assets/realworld/piper_ood_1.mp4',
+        poster: 'assets/realworld/piper_ood_1.jpg',
+        score: '75.0% Web-VLA vs. 55.0% π₀.₅ (+20.0 pts)'
+      },
+      {
+        title: 'Task 02 · Stack Blocks (PiPER Dual-Arm)',
+        ood: 'Unseen block colors',
+        desc: 'Autonomous sequential stacking of unseen yellow and green blocks onto the center pad (trained on blue and red blocks in ID).',
+        video: 'assets/realworld/piper_ood_2.mp4',
+        poster: 'assets/realworld/piper_ood_2.jpg',
+        score: '65.0% Web-VLA vs. 40.0% π₀.₅ (+25.0 pts)'
+      },
+      {
+        title: 'Task 03 · Place Mug (PiPER Dual-Arm)',
+        ood: 'Low light (−1.5 EV viz)',
+        desc: 'Autonomous bimanual mug-and-plate placement under dimmed ambient illumination (exposure reduced by 1.5 EV for visualization).',
+        video: 'assets/realworld/piper_ood_3.mp4',
+        poster: 'assets/realworld/piper_ood_3.jpg',
+        score: '80.0% Web-VLA vs. 65.0% π₀.₅ (+15.0 pts)'
+      },
+      {
+        title: 'Task 04 · Collect Fruit (PiPER Dual-Arm)',
+        ood: 'Unseen fruit',
+        desc: 'Autonomous multi-object collection of unseen starfruit, orange, and pear into a woven basket (ID: banana, grapes, peach).',
+        video: 'assets/realworld/piper_ood_4.mp4',
+        poster: 'assets/realworld/piper_ood_4.jpg',
+        score: '80.0% Web-VLA vs. 60.0% π₀.₅ (+20.0 pts)'
+      },
+      {
+        title: 'Task 05 · Insert Tube (PiPER Dual-Arm)',
+        ood: 'New tablecloth',
+        desc: 'High-precision glass test-tube insertion into a wooden rack over an unseen grid-checkered tablecloth (ID: bare wooden tabletop).',
+        video: 'assets/realworld/piper_ood_5.mp4',
+        poster: 'assets/realworld/piper_ood_5.jpg',
+        score: '41.7% OOD Avg vs. 33.3% π₀.₅ (+8.4 pts)'
+      }
+    ];
+
+    let currentRealRate = 2;
+    const realVideos = document.querySelectorAll('video.real-ood-video');
+    const rateBadges = document.querySelectorAll('.rv-rate-badge');
+    const speedToggle = document.getElementById('rv-speed-toggle');
+
+    function syncRealVideoRates() {
+      realVideos.forEach(v => {
+        v.defaultMuted = true;
+        v.muted = true;
+        v.defaultPlaybackRate = currentRealRate;
+        v.playbackRate = currentRealRate;
+      });
+      rateBadges.forEach(b => { b.textContent = `${currentRealRate}×`; });
+    }
+
+    if (realVideos.length) {
+      syncRealVideoRates();
+      const rvObserver = new IntersectionObserver((entries) => {
+        entries.forEach(en => {
+          const v = en.target;
+          if (en.isIntersecting) {
+            v.muted = true;
+            v.playbackRate = currentRealRate;
+            v.play().catch(() => {});
+          } else {
+            if (!v.paused) v.pause();
+          }
+        });
+      }, { rootMargin: '200px 0px', threshold: 0.05 });
+
+      realVideos.forEach(v => {
+        v.addEventListener('loadedmetadata', () => { v.playbackRate = currentRealRate; });
+        v.addEventListener('play', () => { v.playbackRate = currentRealRate; });
+        rvObserver.observe(v);
+      });
+    }
+
+    if (speedToggle) {
+      speedToggle.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rv-speed-btn');
+        if (!btn) return;
+        currentRealRate = Number(btn.dataset.rate) || 2;
+        speedToggle.querySelectorAll('.rv-speed-btn').forEach(b => b.classList.toggle('active', b === btn));
+        syncRealVideoRates();
+      });
+    }
+
+    function openRealRolloutModal(idx) {
+      const item = REAL_OOD_VIDEOS[idx];
+      const modal = document.getElementById('episode-modal');
+      const modalVid = document.getElementById('modal-video');
+      const modalTitle = document.getElementById('modal-ep-badge');
+      const modalInstr = document.getElementById('modal-instruction');
+      const modalMeta = document.getElementById('modal-meta-grid');
+      if (!item || !modal || !modalVid) return;
+
+      modalVid.defaultMuted = true;
+      modalVid.muted = true;
+      modalVid.poster = item.poster;
+      modalVid.src = item.video;
+      modalVid.load();
+      modalVid.onloadedmetadata = () => { modalVid.playbackRate = currentRealRate; };
+      modalVid.play().catch(() => {});
+      modalTitle.textContent = item.title;
+      modalInstr.textContent = item.desc;
+      modalMeta.style.gridTemplateColumns = 'repeat(3, 1fr)';
+      modalMeta.innerHTML = `
+        <div class="modal-meta-cell"><span>OOD Perturbation</span><strong>${item.ood}</strong></div>
+        <div class="modal-meta-cell"><span>Platform</span><strong>Dual-Arm PiPER</strong></div>
+        <div class="modal-meta-cell"><span>Evaluation Score</span><strong>${item.score}</strong></div>
+      `;
+      modal.classList.add('open');
+    }
+
+    document.querySelectorAll('[data-rv-idx]').forEach(el => {
+      el.addEventListener('click', () => {
+        openRealRolloutModal(Number(el.dataset.rvIdx));
+      });
+    });
+
     // BibTeX Copy Button
     const copyBtn = document.getElementById('copy-bib-btn');
     const bibCode = document.getElementById('bibtex-code');
