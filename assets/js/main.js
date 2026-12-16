@@ -1263,12 +1263,40 @@
         score: '80.0% Web-VLA vs. 60.0% π₀.₅ (+20.0 pts)'
       },
       {
-        title: 'Task 05 · Insert Tube (PiPER Dual-Arm)',
+        title: 'PiPER 05 · Insert Tube (Dual-Arm Parallel Gripper)',
         ood: 'New tablecloth',
+        platform: 'Dual-Arm PiPER',
         desc: 'High-precision glass test-tube insertion into a wooden rack over an unseen grid-checkered tablecloth (ID: bare wooden tabletop).',
         video: 'assets/realworld/piper_ood_5.mp4',
         poster: 'assets/realworld/piper_ood_5.jpg',
         score: '41.7% OOD Avg vs. 33.3% π₀.₅ (+8.4 pts)'
+      },
+      {
+        title: 'DexHand 01 · Spray Water (Sharpa 22-DoF Dexterous Hands)',
+        ood: 'Yellow light',
+        platform: 'Sharpa 22-DoF DexHand',
+        desc: 'Autonomous multi-fingered spray-bottle grasp and index/middle-finger trigger actuation to water a potted plant under shifted warm yellow ambient lighting (ID: neutral white light).',
+        video: 'assets/realworld/sharpa_ood_1.mp4',
+        poster: 'assets/realworld/sharpa_ood_1.jpg',
+        score: '50.0% Web-VLA vs. 35.0% π₀.₅ (+15.0 pts)'
+      },
+      {
+        title: 'DexHand 02 · Fold Cloth (Sharpa 22-DoF Dexterous Hands)',
+        ood: 'New tablecloth',
+        platform: 'Sharpa 22-DoF DexHand',
+        desc: 'Autonomous coordinated 22-DoF bimanual folding of a deformable plaid blanket over an unseen blue-grey fabric tablecloth (ID: bare wooden tabletop).',
+        video: 'assets/realworld/sharpa_ood_2.mp4',
+        poster: 'assets/realworld/sharpa_ood_2.jpg',
+        score: '70.0% Web-VLA vs. 50.0% π₀.₅ (+20.0 pts)'
+      },
+      {
+        title: 'DexHand 03 · Unscrew a Cap (Sharpa 22-DoF Dexterous Hands)',
+        ood: 'Unseen bottle',
+        platform: 'Sharpa 22-DoF DexHand',
+        desc: 'Autonomous bimanual stabilization and fine multi-fingered cap unscrewing on an unseen pink insulated thermos bottle (ID: clear brown plastic bottle).',
+        video: 'assets/realworld/sharpa_ood_3.mp4',
+        poster: 'assets/realworld/sharpa_ood_3.jpg',
+        score: '45.0% Web-VLA vs. 25.0% π₀.₅ (+20.0 pts)'
       }
     ];
 
@@ -1319,6 +1347,22 @@
       });
     }
 
+    const platFilter = document.getElementById('rv-platform-filter');
+    if (platFilter) {
+      platFilter.addEventListener('click', (e) => {
+        const btn = e.target.closest('.rv-plat-btn');
+        if (!btn) return;
+        const plat = btn.dataset.plat;
+        platFilter.querySelectorAll('.rv-plat-btn').forEach(b => b.classList.toggle('active', b === btn));
+        document.querySelectorAll('[data-plat-row]').forEach(row => {
+          row.style.display = (plat === 'all' || row.dataset.platRow === plat) ? '' : 'none';
+        });
+        document.querySelectorAll('[data-plat-group]').forEach(grp => {
+          grp.style.display = (plat === 'all' || grp.dataset.platGroup === plat) ? '' : 'none';
+        });
+      });
+    }
+
     function openRealRolloutModal(idx) {
       const item = REAL_OOD_VIDEOS[idx];
       const modal = document.getElementById('episode-modal');
@@ -1340,7 +1384,7 @@
       modalMeta.style.gridTemplateColumns = 'repeat(3, 1fr)';
       modalMeta.innerHTML = `
         <div class="modal-meta-cell"><span>OOD Perturbation</span><strong>${item.ood}</strong></div>
-        <div class="modal-meta-cell"><span>Platform</span><strong>Dual-Arm PiPER</strong></div>
+        <div class="modal-meta-cell"><span>Platform</span><strong>${item.platform || 'Dual-Arm PiPER'}</strong></div>
         <div class="modal-meta-cell"><span>Evaluation Score</span><strong>${item.score}</strong></div>
       `;
       modal.classList.add('open');
