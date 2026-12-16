@@ -75,7 +75,7 @@
           <span class="author">YuAn Wang<sup>*‡2</sup></span>
           <span class="author">Yuntian Wang<sup>*2</sup></span>
           <span class="author">Yue Zhang<sup>2</sup></span>
-          <span class="author">Shangbin Xie<sup>1</sup></span>
+          <span class="author">Shawn Xie<sup>1</sup></span>
           <span class="author">Yu Sun<sup>†2</sup></span>
           <span class="author">Yifan Xie<sup>2</sup></span>
           <span class="author">Qian Li<sup>2</sup></span>
@@ -84,10 +84,10 @@
           <span class="author">Xueyu Song<sup>2</sup></span>
           <span class="author">Yunpeng Mei<sup>2</sup></span>
           <span class="author">Yuanqi Yao<sup>2</sup></span>
-          <span class="author">Jiabao Lu<sup>1</sup></span>
+          <span class="author">Jasper Lu<sup>1</sup></span>
           <span class="author">Zhenhao Shen<sup>1</sup></span>
           <span class="author">Haocheng Wang<sup>3</sup></span>
-          <span class="author">Fan Xu<sup>3</sup></span>
+          <span class="author">Jinzhong Gu<sup>3</sup></span>
           <span class="author">Jiaqi Liang<sup>1</sup></span>
           <span class="author">Ruihai Wu<sup>‡3</sup></span>
         </div>
@@ -286,11 +286,59 @@
         </p>
       </div>
 
-      <div class="figure-frame">
-        <img src="assets/figures/stage2_data_recipe.jpg" alt="Stage 2 heterogeneous mid-training mixture with 10% Web replay" data-zoomable loading="lazy" />
-        <p class="figure-caption">
-          <strong>Figure 4 — Stage 2 Heterogeneous Mid-Training Mixture (8,852.3 Curated Hours + 10% Web Replay).</strong> Filtered from 20,061.8 raw open-source hours into 40% Real-Robot (3,205.1 h across 29 sources), 30% Egocentric Human (4,952.6 h), 20% InternData-A1 Simulation (694.6 h), and 10% Stage 1 Internet Replay.
-        </p>
+      <div class="stage2-split-grid">
+        <div class="figure-frame stage2-fig-col">
+          <img src="assets/figures/stage2_data_recipe.jpg" alt="Stage 2 heterogeneous mid-training mixture with 10% Web replay" data-zoomable loading="lazy" />
+          <p class="figure-caption">
+            <strong>Figure 4 — Stage 2 Mid-Training Mixture.</strong> Combining 8,852.3 curated open-source hours with a 10% replay of Stage 1 Internet videos.
+          </p>
+        </div>
+
+        <div class="card stage2-text-col">
+          <span class="stage-pill">Stage 2 · Domain Bridging Recipe</span>
+          <h3>Heterogeneous Cross-Embodiment Mid-Training Corpus</h3>
+          <p class="stage2-desc">
+            To transfer open-world manipulation priors from third-person Internet videos to physical robot control, we collect <strong>20,061.8 hours</strong> of open-source multi-domain trajectories and retain <strong>8,852.3 curated hours</strong> after 3D hand reconstruction, multimodal deduplication, timestamp alignment, and kinematic/static-frame filtering:
+          </p>
+
+          <div class="stage2-mix-list">
+            <div class="s2-mix-item">
+              <div class="s2-mix-head">
+                <span class="s2-mix-title">Real-Robot Trajectories (29 Sub-Datasets)</span>
+                <span class="s2-mix-weight">40% Mixture · 3,205.1 h</span>
+              </div>
+              <div class="s2-mix-bar"><i style="width:40%;background:#3b82f6;"></i></div>
+              <p>Single-arm &amp; bimanual physical action and contact supervision from <em>AgiBotWorld, ABC, RoboCOIN, DROID, Galaxea, MolmoAct2, RoboMIND</em>, and 22 additional robot datasets.</p>
+            </div>
+
+            <div class="s2-mix-item">
+              <div class="s2-mix-head">
+                <span class="s2-mix-title">Egocentric Human Videos (Camera-Centric 3D Hand)</span>
+                <span class="s2-mix-weight">30% Mixture · 4,952.6 h</span>
+              </div>
+              <div class="s2-mix-bar"><i style="width:30%;background:#1d4ed8;"></i></div>
+              <p>First-person viewpoint alignment across <em>Lightwheel-Ego, Ego4D, EPIC-Kitchens, SSv2</em>, and <em>Ego-Exo4D</em> mapped into our unified 102-D MANO subspace.</p>
+            </div>
+
+            <div class="s2-mix-item">
+              <div class="s2-mix-head">
+                <span class="s2-mix-title">Simulation Trajectories (InternData-A1)</span>
+                <span class="s2-mix-weight">20% Mixture · 694.6 h</span>
+              </div>
+              <div class="s2-mix-bar"><i style="width:20%;background:#60a5fa;"></i></div>
+              <p>Diverse multi-task synthetic executions across 381 manipulation tasks supplementing structured geometric variations.</p>
+            </div>
+
+            <div class="s2-mix-item">
+              <div class="s2-mix-head">
+                <span class="s2-mix-title">Stage 1 In-the-Wild Internet Replay</span>
+                <span class="s2-mix-weight">10% Mixture · 85K h Pool</span>
+              </div>
+              <div class="s2-mix-bar"><i style="width:10%;background:#0f172a;"></i></div>
+              <p>Mitigates catastrophic forgetting during embodiment adaptation, contributing <strong>+7.78 percentage points</strong> on RoboTwin 2.0 C2R.</p>
+            </div>
+          </div>
+        </div>
       </div>
     </div>
   </section>
@@ -646,10 +694,126 @@
         </div>
       </div>
 
-      <div class="figure-frame">
-        <img src="assets/figures/piper_rollouts.jpg" alt="Real-world execution rollouts on the PiPER bimanual platform across five OOD tasks" data-zoomable loading="lazy" />
-        <p class="figure-caption">
-          <strong>Figure 6 — Real-World OOD Execution Rollouts on Dual-Arm PiPER.</strong> Pairing in-domain (ID) training reference frames (left) against autonomous OOD rollouts (right) across <em>Fold Cloth</em> (unseen fleece jacket), <em>Stack Blocks</em> (unseen block colors), <em>Place Mug</em> (low light), <em>Collect Fruit</em> (unseen fruit instances), and <em>Insert Tube</em> (checkered tablecloth).
+      <div class="real-video-showcase">
+        <div class="rv-header">
+          <div>
+            <span class="stage-pill" style="margin-bottom:6px;">Autonomous Policy Rollouts</span>
+            <h3 style="margin:0;font-family:var(--font-display);font-size:1.28rem;">Real-World OOD Execution Videos — Dual-Arm PiPER</h3>
+            <p style="margin:5px 0 0;font-size:0.86rem;color:var(--text-muted);">
+              Pairing each task's in-domain (ID) training reference setup (center) with its autonomous out-of-distribution (OOD) execution rollout video (right). Click any video to inspect in fullscreen HD.
+            </p>
+          </div>
+          <div class="rv-speed-toggle" id="rv-speed-toggle" aria-label="Real-world video playback speed">
+            <span class="rv-speed-lbl">Playback:</span>
+            <button type="button" class="rv-speed-btn" data-rate="1">1&times;</button>
+            <button type="button" class="rv-speed-btn active" data-rate="2">2&times;</button>
+          </div>
+        </div>
+
+        <div class="rv-list">
+          <!-- Task 1: Fold Cloth -->
+          <div class="rv-row">
+            <div class="rv-info">
+              <span class="rv-task-num">Task 01 · Deformable</span>
+              <h4>Fold Cloth</h4>
+              <span class="rv-ood-pill">OOD: Unseen cloth</span>
+              <p class="rv-shift-note">Unseen cream fleece jacket (trained on grey fleece jacket in ID).</p>
+              <button type="button" class="rv-hd-btn" data-rv-idx="0">⤢ Fullscreen HD</button>
+            </div>
+            <div class="rv-media-id">
+              <img src="assets/realworld/piper_id_1.jpg" alt="Fold Cloth ID training reference" loading="lazy" />
+              <span class="rv-corner-tag">ID Reference</span>
+            </div>
+            <div class="rv-media-ood" data-rv-idx="0">
+              <video class="real-ood-video" muted loop playsinline autoplay preload="metadata" poster="assets/realworld/piper_ood_1.jpg" src="assets/realworld/piper_ood_1.mp4"></video>
+              <span class="rv-corner-tag rv-tag-live">● OOD Execution · Unseen cloth</span>
+              <span class="rv-rate-badge">2&times;</span>
+            </div>
+          </div>
+
+          <!-- Task 2: Stack Blocks -->
+          <div class="rv-row">
+            <div class="rv-info">
+              <span class="rv-task-num">Task 02 · Precision</span>
+              <h4>Stack Blocks</h4>
+              <span class="rv-ood-pill">OOD: Unseen block colors</span>
+              <p class="rv-shift-note">Unseen yellow &amp; green blocks stacked sequentially onto center pad (ID: blue &amp; red).</p>
+              <button type="button" class="rv-hd-btn" data-rv-idx="1">⤢ Fullscreen HD</button>
+            </div>
+            <div class="rv-media-id">
+              <img src="assets/realworld/piper_id_2.jpg" alt="Stack Blocks ID training reference" loading="lazy" />
+              <span class="rv-corner-tag">ID Reference</span>
+            </div>
+            <div class="rv-media-ood" data-rv-idx="1">
+              <video class="real-ood-video" muted loop playsinline autoplay preload="metadata" poster="assets/realworld/piper_ood_2.jpg" src="assets/realworld/piper_ood_2.mp4"></video>
+              <span class="rv-corner-tag rv-tag-live">● OOD Execution · Unseen block colors</span>
+              <span class="rv-rate-badge">2&times;</span>
+            </div>
+          </div>
+
+          <!-- Task 3: Place Mug -->
+          <div class="rv-row">
+            <div class="rv-info">
+              <span class="rv-task-num">Task 03 · Bimanual Handover</span>
+              <h4>Place Mug</h4>
+              <span class="rv-ood-pill">OOD: Low light</span>
+              <p class="rv-shift-note">Coordinated bimanual mug-and-plate placement under dimmed ambient lighting.</p>
+              <button type="button" class="rv-hd-btn" data-rv-idx="2">⤢ Fullscreen HD</button>
+            </div>
+            <div class="rv-media-id">
+              <img src="assets/realworld/piper_id_3.jpg" alt="Place Mug ID training reference" loading="lazy" />
+              <span class="rv-corner-tag">ID Reference</span>
+            </div>
+            <div class="rv-media-ood" data-rv-idx="2">
+              <video class="real-ood-video" muted loop playsinline autoplay preload="metadata" poster="assets/realworld/piper_ood_3.jpg" src="assets/realworld/piper_ood_3.mp4"></video>
+              <span class="rv-corner-tag rv-tag-live">● OOD Execution · Low light</span>
+              <span class="rv-rate-badge">2&times;</span>
+            </div>
+          </div>
+
+          <!-- Task 4: Collect Fruit -->
+          <div class="rv-row">
+            <div class="rv-info">
+              <span class="rv-task-num">Task 04 · Multi-Object Sorting</span>
+              <h4>Collect Fruit</h4>
+              <span class="rv-ood-pill">OOD: Unseen fruit</span>
+              <p class="rv-shift-note">Unseen starfruit, orange &amp; pear collected into basket (ID: banana, grapes &amp; peach).</p>
+              <button type="button" class="rv-hd-btn" data-rv-idx="3">⤢ Fullscreen HD</button>
+            </div>
+            <div class="rv-media-id">
+              <img src="assets/realworld/piper_id_4.jpg" alt="Collect Fruit ID training reference" loading="lazy" />
+              <span class="rv-corner-tag">ID Reference</span>
+            </div>
+            <div class="rv-media-ood" data-rv-idx="3">
+              <video class="real-ood-video" muted loop playsinline autoplay preload="metadata" poster="assets/realworld/piper_ood_4.jpg" src="assets/realworld/piper_ood_4.mp4"></video>
+              <span class="rv-corner-tag rv-tag-live">● OOD Execution · Unseen fruit</span>
+              <span class="rv-rate-badge">2&times;</span>
+            </div>
+          </div>
+
+          <!-- Task 5: Insert Tube -->
+          <div class="rv-row">
+            <div class="rv-info">
+              <span class="rv-task-num">Task 05 · Fine Insertion</span>
+              <h4>Insert Tube</h4>
+              <span class="rv-ood-pill">OOD: New tablecloth</span>
+              <p class="rv-shift-note">High-precision glass test-tube rack insertion over an unseen grid-checkered tablecloth.</p>
+              <button type="button" class="rv-hd-btn" data-rv-idx="4">⤢ Fullscreen HD</button>
+            </div>
+            <div class="rv-media-id">
+              <img src="assets/realworld/piper_id_5.jpg" alt="Insert Tube ID training reference" loading="lazy" />
+              <span class="rv-corner-tag">ID Reference</span>
+            </div>
+            <div class="rv-media-ood" data-rv-idx="4">
+              <video class="real-ood-video" muted loop playsinline autoplay preload="metadata" poster="assets/realworld/piper_ood_5.jpg" src="assets/realworld/piper_ood_5.mp4"></video>
+              <span class="rv-corner-tag rv-tag-live">● OOD Execution · New tablecloth</span>
+              <span class="rv-rate-badge">2&times;</span>
+            </div>
+          </div>
+        </div>
+
+        <p class="rv-footnote">
+          All rollouts are executed autonomously by a single multi-task Web-VLA checkpoint trained exclusively on in-domain (ID) demonstrations. For visualization of <em>Place Mug (Low light)</em>, video exposure was uniformly reduced by 1.5 EV to compensate for automatic camera exposure adjustment.
         </p>
       </div>
     </div>
@@ -743,13 +907,13 @@
               <span class="abl-chip on">Stage 2 + 10% Replay</span>
               <span class="abl-chip on">RSI</span>
             </div>
-            <div class="abl-track"><div class="abl-fill" style="width:75.38%"></div></div>
-            <div class="abl-score" style="color:var(--accent);">75.38%</div>
+            <div class="abl-track"><div class="abl-fill" style="width:76.22%"></div></div>
+            <div class="abl-score" style="color:var(--accent);">76.22%</div>
           </div>
         </div>
 
         <p style="margin:18px 0 0;font-size:0.83rem;color:var(--text-muted);line-height:1.6;">
-          <strong>Key Takeaways:</strong> (1) Retaining 63.5% third-person Internet videos boosts controlled SFT performance from <strong>57.06% &rarr; 65.02% (+7.96 pts)</strong>, accounting for <strong>70.7%</strong> of Internet pretraining's total gain (+11.26 pts over Stage 2 Only). (2) Maintaining 10% Stage 1 replay during Stage 2 contributes <strong>+6.94 pts</strong> (68.44% &rarr; 75.38% under matched ablation step budgets; extended full convergence reaches <strong>76.22%</strong> C2R in Figure 1 &amp; Official Leaderboard evaluation).
+          <strong>Key Takeaways:</strong> (1) Retaining 63.5% third-person Internet videos boosts controlled SFT performance from <strong>57.06% &rarr; 65.02% (+7.96 pts)</strong>, accounting for <strong>70.7%</strong> of Internet pretraining's total gain (+11.26 pts over Stage 2 Only). (2) Maintaining 10% Stage 1 replay during Stage 2 contributes <strong>+7.78 pts</strong> (68.44% &rarr; 76.22%), while Astra-guided RSI mixture search adds <strong>+11.20 pts</strong> over Stage 1 + Stage 2 SFT (65.02% &rarr; 76.22%).
         </p>
       </div>
     </div>
@@ -769,7 +933,7 @@
         <button class="copy-bib-btn" id="copy-bib-btn" type="button">Copy BibTeX</button>
         <pre id="bibtex-code">@article{jiang2026webvla,
   title   = {Web-VLA: Pretraining Generalist Vision-Language-Action Models on In-the-Wild Internet Videos},
-  author  = {Jiang, Feng and Wang, YuAn and Wang, Yuntian and Zhang, Yue and Xie, Shangbin and Sun, Yu and Xie, Yifan and Li, Qian and Zhang, Ruijun and Ma, Siyuan and Song, Xueyu and Mei, Yunpeng and Yao, Yuanqi and Lu, Jiabao and Shen, Zhenhao and Wang, Haocheng and Xu, Fan and Liang, Jiaqi and Wu, Ruihai},
+  author  = {Jiang, Feng and Wang, YuAn and Wang, Yuntian and Zhang, Yue and Xie, Shawn and Sun, Yu and Xie, Yifan and Li, Qian and Zhang, Ruijun and Ma, Siyuan and Song, Xueyu and Mei, Yunpeng and Yao, Yuanqi and Lu, Jasper and Shen, Zhenhao and Wang, Haocheng and Gu, Jinzhong and Liang, Jiaqi and Wu, Ruihai},
   year    = {2026}
 }</pre>
       </div>
